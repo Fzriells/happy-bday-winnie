@@ -18,7 +18,7 @@
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%}
 body{background:var(--lilac);color:var(--ink);font-family:var(--body);overflow:hidden;
-  background-image:radial-gradient(#d9c3fb 1.5px,transparent 1.5px);background-size:22px 22px;-webkit-tap-highlight-color:transparent}
+  background-image:radial-gradient(#d9c3fb 1.5px,transparent 1.5px);background-size:22px 22px;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 button{font:inherit;color:inherit;cursor:pointer}
 :focus-visible{outline:3px solid var(--pink);outline-offset:3px}
 
@@ -278,7 +278,8 @@ const SONG=[['G4',.75],['G4',.25],['A4',1],['G4',1],['C5',1],['B4',2],
   ['F5',.75],['F5',.25],['E5',1],['C5',1],['D5',1],['C5',3]];
 let master;
 function audio(){
-  if(!ac){ ac=new (window.AudioContext||window.webkitAudioContext)(); master=ac.createGain();
+  if(!ac){ try{ if(navigator.audioSession) navigator.audioSession.type='playback'; }catch(e){}
+    ac=new (window.AudioContext||window.webkitAudioContext)(); master=ac.createGain();
     const dl=ac.createDelay(), fb=ac.createGain(); dl.delayTime.value=.28; fb.gain.value=.3;
     master.connect(ac.destination); master.connect(dl); dl.connect(fb).connect(dl); dl.connect(ac.destination); }
   if(ac.state==='suspended') ac.resume(); return ac; }
@@ -360,7 +361,7 @@ function runLoad(){
 let blown=false, micStream;
 function blow(){
   if(blown) return; blown=true;
-  if(micStream) micStream.getTracks().forEach(t=>t.stop());
+  if(micStream){ micStream.getTracks().forEach(t=>t.stop()); try{ if(navigator.audioSession) navigator.audioSession.type='playback'; }catch(e){} }
   $('#cakeArt').classList.add('out'); $('#blowBtns').style.display='none'; $('#micMsg').textContent='';
   $('#cakeTitle').innerHTML='Yeay! Wish-nya<br>udah tercatat 🎉';
   confetti(); fireworks(5); setTimeout(()=>confetti(90),600); playSong();
@@ -370,6 +371,7 @@ $('#blowTap').onclick=blow;
 $('#cakeArt').addEventListener('click',blow);
 $('#blowMic').onclick=async()=>{
   try{
+    try{ if(navigator.audioSession) navigator.audioSession.type='play-and-record'; }catch(e){}
     micStream=await navigator.mediaDevices.getUserMedia({audio:true});
     const a=audio(), an=a.createAnalyser(); an.fftSize=1024; a.createMediaStreamSource(micStream).connect(an);
     const buf=new Uint8Array(an.fftSize); let hits=0;
