@@ -4,7 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<title>Happy 19th, Winnie</title>
+<title>📦 Special delivery for Winnie</title>
+<meta name="description" content="Tap to open your birthday surprise 🎂">
+<meta property="og:title" content="📦 Special delivery for Winnie">
+<meta property="og:description" content="Tap to open your birthday surprise 🎂">
+<meta property="og:image" content="https://fzriells.github.io/happy-bday-winnie/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:url" content="https://fzriells.github.io/happy-bday-winnie/"><meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#f3e8ff">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎂</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -134,6 +141,7 @@ p.lead{font-size:18px;max-width:30ch;line-height:1.45;font-weight:700}
 .vid video{display:block;width:100%;border-radius:8px}
 .love{width:min(380px,100%);background:#fff;border:3px solid var(--ink);border-radius:20px;padding:16px;box-shadow:0 5px 0 var(--ink);flex:none}
 .love label{font-weight:900;display:block;margin-bottom:10px}
+.love textarea{width:100%;font:inherit;font-weight:700;border:3px solid var(--ink);border-radius:12px;padding:10px;resize:none;margin-bottom:12px;background:var(--paper)}
 .love input{width:100%;accent-color:var(--pink);height:28px}
 #loveVal{font-family:var(--display);font-size:26px;color:var(--pink);margin-top:6px;min-height:1.2em}
 
@@ -239,6 +247,11 @@ p.lead{font-size:18px;max-width:30ch;line-height:1.45;font-weight:700}
     <input type="range" id="loveRange" min="0" max="100" value="0">
     <div id="loveVal" aria-live="polite">0%</div>
   </div>
+  <div class="love">
+    <label for="wish">Wanna say something back?</label>
+    <textarea id="wish" rows="3" maxlength="500" placeholder="Type it here…"></textarea>
+    <button class="btn pink" id="sendWish">Send it on WhatsApp 💬</button>
+  </div>
   <div class="row">
     <button class="btn sky" id="replaySong">🎵 Play the song again</button>
     <button class="btn ghost" id="restart">Start over</button>
@@ -252,6 +265,7 @@ p.lead{font-size:18px;max-width:30ch;line-height:1.45;font-weight:700}
 
 <script>
 const $ = s => document.querySelector(s);
+const buzz = p => { try{ navigator.vibrate && navigator.vibrate(p); }catch(e){} };
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 function swap(id){document.querySelectorAll('.scene').forEach(s=>s.classList.toggle('on',s.id===id));}
 let busy=false;
@@ -357,7 +371,7 @@ function runLoad(){
 /* ---------- cake ---------- */
 let blown=false, micStream;
 function blow(){
-  if(blown) return; blown=true;
+  if(blown) return; blown=true; buzz([60,40,120]);
   if(micStream){ micStream.getTracks().forEach(t=>t.stop()); try{ if(navigator.audioSession) navigator.audioSession.type='playback'; }catch(e){} }
   $('#cakeArt').classList.add('out'); $('#blowBtns').style.display='none'; $('#micMsg').textContent='';
   $('#cakeTitle').innerHTML='Yay! Your wish<br>is saved 🎉';
@@ -423,7 +437,7 @@ PHOTOS.forEach(([n,cap],i)=>{
 const pcount=()=>$('#pcount').textContent=pg?`Page ${pg} / ${PHOTOS.length}`:'Open the book 📖';
 function nextPhoto(dir){
   if(pg>=cards.length) return;
-  const c=cards[pg++]; c.classList.add('gone'); pop(900);
+  const c=cards[pg++]; c.classList.add('gone'); pop(900); buzz(15);
   if(pg===cards.length){ $('#nextPhoto').style.display='none'; $('#toGifts').style.display='inline-block'; confetti(60); $('#pcount').textContent='That\'s it for now, we\'ll make the rest together 🥹'; }
   else pcount();
 }
@@ -444,7 +458,7 @@ let opened=0;
 GIFTS.forEach(([e,t,d,f])=>{
   const g=document.createElement('button'); g.className='gift'; g.setAttribute('aria-label','Open card');
   g.innerHTML=`<div class="in"><div class="f" aria-hidden="true">${e}</div><div class="b"><strong>${t}</strong>${d}<small>${f}</small></div></div>`;
-  g.onclick=()=>{ if(g.classList.contains('open')) return; g.classList.add('open'); g.setAttribute('aria-label',`${t}: ${d}`); pop(700+opened*200); confetti(50);
+  g.onclick=()=>{ if(g.classList.contains('open')) return; g.classList.add('open'); buzz(30); g.setAttribute('aria-label',`${t}: ${d}`); pop(700+opened*200); confetti(50);
     if(++opened===GIFTS.length) $('#giftNext').style.visibility='visible'; };
   $('#giftGrid').appendChild(g);
 });
@@ -468,7 +482,7 @@ function initScratch(){
   c.onpointerup=c.onpointercancel=()=>{ if(down){down=false;check();} };
 }
 function reveal(){ if(scrDone) return; scrDone=true; const c=$('#scr'); c.style.opacity=0; c.style.pointerEvents='none';
-  confetti(); fireworks(3); pop(1200); $('#scratchSkip').style.display='none'; $('#scratchNext').style.visibility='visible'; }
+  confetti(); fireworks(3); pop(1200); buzz([50,30,50]); $('#scratchSkip').style.display='none'; $('#scratchNext').style.visibility='visible'; }
 $('#scratchSkip').onclick=reveal;
 $('#scratchNext').onclick=()=>{pop();go('letter');};
 
@@ -519,6 +533,8 @@ $('#loveRange').addEventListener('input',e=>{
 });
 $('#replaySong').onclick=()=>{ if(muted) $('#music').click(); playSong(); confetti(80); };
 $('#restart').onclick=()=>location.reload();
+$('#sendWish').onclick=()=>{ const t=$('#wish').value.trim(); if(!t){ toast('Type something first 😝'); $('#wish').focus(); return; }
+  pop(); location.href='https://wa.me/?text='+encodeURIComponent('💌 '+t); };
 </script>
 </body>
 </html>
