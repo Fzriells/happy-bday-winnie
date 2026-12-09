@@ -129,7 +129,7 @@ p.lead{font-size:18px;max-width:30ch;line-height:1.45;font-weight:700}
 .pol img{display:block;width:100%;aspect-ratio:1;object-fit:cover}
 @keyframes rise{to{transform:translateY(calc(-100dvh - 260px)) rotate(var(--r))}}
 #final>*:not(.rain){position:relative}
-#final h1{color:var(--butter);-webkit-text-stroke:3px var(--ink);paint-order:stroke fill;text-shadow:0 6px 0 var(--ink)}
+#final h1{font-size:clamp(34px,10.5vw,72px);color:var(--butter);-webkit-text-stroke:3px var(--ink);paint-order:stroke fill;text-shadow:0 6px 0 var(--ink)}
 .vid{width:min(300px,76vw);border:6px solid #fff;outline:3px solid var(--ink);border-radius:14px;transform:rotate(3deg);background:var(--ink);box-shadow:0 8px 0 var(--ink);flex:none}
 .vid video{display:block;width:100%;border-radius:8px}
 .love{width:min(380px,100%);background:#fff;border:3px solid var(--ink);border-radius:20px;padding:16px;box-shadow:0 5px 0 var(--ink);flex:none}
@@ -232,7 +232,7 @@ p.lead{font-size:18px;max-width:30ch;line-height:1.45;font-weight:700}
 
 <section class="scene" id="final">
   <div class="rain" id="rain" aria-hidden="true"></div>
-  <h1>Happy 19th, Winnie!</h1>
+  <h1>Happy Birthday To My Favorite Person!!</h1>
   <div class="vid"><video id="vid" src="v.mp4" playsinline loop controls preload="metadata"></video></div>
   <div class="love">
     <label for="loveRange">Seberapa sayang aku sama kamu?</label>
@@ -409,7 +409,7 @@ const PHOTOS=[
   [27,'Kado-kado. Isinya rahasia'],
   [28,'Salah satu hari favoritku'],
 ];
-let top=0; const cards=[];
+let pg=0; const cards=[];
 const TAPES=['#ffb3d9','#9ee6ff','#ffe98a','#b8f5d6','#d9c2ff'], STK=['💗','🌸','⭐','🎀','🐱','✨','🍓','🌷'];
 const cov=document.createElement('div'); cov.className='pol cover'; cov.style.zIndex=PHOTOS.length+1;
 cov.innerHTML='<h3>Scrapbook<br>kita</h3><span class="lbl">Winnie & aku 💗</span><p>tap atau geser buat buka</p>';
@@ -420,11 +420,11 @@ PHOTOS.forEach(([n,cap],i)=>{
   c.innerHTML=`<div class="ph"><img src="p/${n}.jpg" alt="Foto kita, ${i+1} dari ${PHOTOS.length}" ${i>2?'loading="lazy"':''}><p>${cap}</p></div><span class="stk" aria-hidden="true">${STK[i%STK.length]}</span>`;
   c.onclick=nextPhoto; $('#stack').appendChild(c); cards.push(c);
 });
-const pcount=()=>$('#pcount').textContent=top?`Halaman ${top} / ${PHOTOS.length}`:'Buka bukunya dong 📖';
+const pcount=()=>$('#pcount').textContent=pg?`Halaman ${pg} / ${PHOTOS.length}`:'Buka bukunya dong 📖';
 function nextPhoto(dir){
-  if(top>=cards.length) return;
-  const c=cards[top++]; c.classList.add('gone'); pop(900);
-  if(top===cards.length){ $('#nextPhoto').style.display='none'; $('#toGifts').style.display='inline-block'; confetti(60); $('#pcount').textContent='Segini dulu, sisanya kita bikin bareng 🥹'; }
+  if(pg>=cards.length) return;
+  const c=cards[pg++]; c.classList.add('gone'); pop(900);
+  if(pg===cards.length){ $('#nextPhoto').style.display='none'; $('#toGifts').style.display='inline-block'; confetti(60); $('#pcount').textContent='Segini dulu, sisanya kita bikin bareng 🥹'; }
   else pcount();
 }
 pcount();
