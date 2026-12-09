@@ -72,26 +72,15 @@ p.lead{font-size:18px;max-width:30ch;line-height:1.45;font-weight:700}
 @keyframes smoke{from{opacity:.8;transform:translate(-50%,0) scale(1)}to{opacity:0;transform:translate(-30%,-60px) scale(4)}}
 #cakeDone{display:none}
 
-/* feed */
-#feed{padding:0;gap:0;justify-content:flex-start}
-.feed{position:absolute;inset:0;overflow-y:auto;scroll-snap-type:y mandatory;overscroll-behavior:contain;scrollbar-width:none}
-.feed::-webkit-scrollbar{display:none}
-.slide{position:relative;height:100vh;height:100dvh;scroll-snap-align:start;scroll-snap-stop:always;overflow:hidden;background:var(--ink)}
-.slide .bg{position:absolute;inset:-30px;background-size:cover;background-position:center;filter:blur(24px) brightness(.65)}
-.slide img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;user-select:none;-webkit-user-drag:none}
-.slide::after{content:"";position:absolute;inset:auto 0 0 0;height:45%;background:linear-gradient(transparent,#000a);pointer-events:none}
-.slide .cap{z-index:1;position:absolute;left:16px;right:84px;bottom:calc(28px + env(safe-area-inset-bottom));text-align:left;color:#fff;text-shadow:0 2px 8px #0009}
-.cap b{display:block;font-weight:900;font-size:16px;margin-bottom:4px}
-.cap span{font-size:16px;font-weight:700;line-height:1.35}
-.side{z-index:1;position:absolute;right:12px;bottom:calc(90px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:18px;align-items:center;color:#fff;font-weight:900;font-size:13px}
-.side button{background:none;border:0;display:flex;flex-direction:column;align-items:center;gap:2px;color:#fff;text-shadow:0 2px 6px #0008}
-.side .ic{font-size:34px;line-height:1;transition:transform .2s}
-.side .liked .ic{transform:scale(1.2)}
-.burst{position:absolute;font-size:110px;pointer-events:none;animation:burst .8s ease-out forwards;transform:translate(-50%,-50%)}
-@keyframes burst{0%{opacity:0;transform:translate(-50%,-50%) scale(.3) rotate(-15deg)}30%{opacity:1;transform:translate(-50%,-50%) scale(1.15)}100%{opacity:0;transform:translate(-50%,-90%) scale(1)}}
-.hint{position:absolute;top:calc(18px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:3;color:#fff;font-weight:900;
-  background:#0006;border-radius:999px;padding:8px 16px;font-size:14px;pointer-events:none;transition:opacity .4s;white-space:nowrap}
-.slide.end{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:var(--lilac);padding:16px}
+/* photo stack */
+.stack{position:relative;width:min(290px,76vw);aspect-ratio:4/5.3;max-height:60dvh;touch-action:pan-y}
+.pol{position:absolute;inset:0;background:#fff;border:3px solid var(--ink);border-radius:6px;padding:10px 10px 0;box-shadow:0 6px 0 var(--ink);
+  display:flex;flex-direction:column;transform:rotate(var(--r));transition:transform .55s cubic-bezier(.3,1.2,.5,1),opacity .55s;user-select:none}
+.pol img{width:100%;flex:1;min-height:0;object-fit:cover;border:2px solid var(--ink);border-radius:3px;-webkit-user-drag:none;pointer-events:none}
+.pol p{font-family:var(--hand);font-weight:700;font-size:clamp(19px,5.4vw,24px);line-height:1.1;padding:8px 4px 10px;min-height:62px;display:grid;place-items:center}
+.pol.gone{transform:translate(var(--gx),-30px) rotate(calc(var(--r) * 6));opacity:0;pointer-events:none}
+#pcount{font-weight:900}
+#toGifts{display:none}
 
 /* gifts */
 .gifts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;width:min(520px,100%)}
@@ -152,14 +141,6 @@ p.lead{font-size:18px;max-width:30ch;line-height:1.45;font-weight:700}
 .out .glow{opacity:0;transition:opacity .6s}
 @keyframes pulse{50%{transform:translateX(-50%) scale(1.15)}}
 .t1{background:radial-gradient(circle,#fff 0 2.5px,transparent 3.5px) 10px 38px/44px 30px,radial-gradient(circle,var(--butter) 0 2.5px,transparent 3.5px) 32px 52px/44px 30px,var(--pink)}
-.disc{position:absolute;right:14px;bottom:calc(30px + env(safe-area-inset-bottom));width:48px;height:48px;border-radius:50%;z-index:1;
-  background:radial-gradient(circle,var(--pink) 0 8px,#222 9px 100%);border:6px solid #444;animation:spin 3s linear infinite}
-@keyframes spin{to{transform:rotate(360deg)}}
-.cap .song{display:block;overflow:hidden;white-space:nowrap;font-size:14px;margin-top:6px}
-.song i{display:inline-block;font-style:normal;padding-left:100%;animation:mq 10s linear infinite}
-@keyframes mq{to{transform:translateX(-100%)}}
-.slide.act img{animation:kb 9s ease-out forwards}
-@keyframes kb{to{transform:scale(1.07)}}
 .scratch{position:relative;width:min(300px,80vw);aspect-ratio:4/5;max-height:58dvh;border:3px solid var(--ink);border-radius:20px;overflow:hidden;box-shadow:0 6px 0 var(--ink);background:var(--paper)}
 .scratch img{width:100%;height:76%;object-fit:cover;display:block}
 .scratch p{height:24%;display:grid;place-items:center;font-family:var(--display);font-size:clamp(17px,5vw,22px);color:var(--pink);padding:0 10px;line-height:1.1}
@@ -177,11 +158,11 @@ p.lead{font-size:18px;max-width:30ch;line-height:1.45;font-weight:700}
   <span class="float" aria-hidden="true" style="bottom:16%;left:12%;animation-delay:-2s">🍰</span><span class="float" aria-hidden="true" style="bottom:10%;right:9%;animation-delay:-3s">💗</span>
   <span class="float" aria-hidden="true" style="top:30%;left:4%;font-size:26px;animation-delay:-1.5s">⭐</span><span class="float" aria-hidden="true" style="bottom:30%;right:4%;font-size:26px;animation-delay:-2.5s">✨</span>
   <span class="sticker">📦 ada kiriman spesial</span>
-  <h1>Halo,<span>Winnie?</span></h1>
-  <p class="lead">Sebelum dibuka, jawab jujur dulu: kamu beneran Winnie?</p>
+  <h1>Kamu<span>siapa?</span></h1>
+  <p class="lead">Sebelum dibuka, jawab jujur dulu ya</p>
   <div class="row">
-    <button class="btn pink" id="yes">Iya, aku Winnie</button>
-    <button class="btn ghost" id="nope">Bukan</button>
+    <button class="btn pink" id="yes">Aku Winnie 💗</button>
+    <button class="btn ghost" id="nope">Aku noob 🤓</button>
   </div>
 </section>
 
@@ -209,13 +190,16 @@ p.lead{font-size:18px;max-width:30ch;line-height:1.45;font-weight:700}
 </section>
 
 <section class="scene" id="feed">
-  <div class="hint" id="hint">geser ke atas ↑ · tap 2x buat ❤️</div>
-  <div class="feed" id="feedList"></div>
+  <h2>Foto-foto kita</h2>
+  <p class="lead" id="pcount" aria-live="polite"></p>
+  <div class="stack" id="stack"></div>
+  <button class="btn pink" id="nextPhoto">Foto berikutnya 💗</button>
+  <button class="btn pink" id="toGifts">Lanjut 🙏</button>
 </section>
 
 <section class="scene" id="gifts">
-  <h2>Pilih kadonya</h2>
-  <p class="lead">Ada tiga. Buka semuanya, semua buat kamu.</p>
+  <h2>Doa buat kamu</h2>
+  <p class="lead">Ada tiga. Buka semuanya ya.</p>
   <div class="gifts" id="giftGrid"></div>
   <button class="btn pink" id="giftNext">Eh, masih ada satu lagi 👀</button>
 </section>
@@ -335,7 +319,7 @@ function fireworks(n=4){
 }
 
 /* ---------- gate ---------- */
-const nopeLines=['Masa sih?','Bohong ah 🤨','Gak bisa dipencet 😜','Udah, ngaku aja','Pencet yang pink!'];
+const nopeLines=['Noob gak bisa mencet 😜','Kejar terus 🤭','Masih noob ya?','Udah, pencet yang pink!'];
 let nopeI=0;
 function flee(e){
   const b=$('#nope'); e && e.preventDefault();
@@ -345,7 +329,7 @@ function flee(e){
   b.textContent=nopeLines[nopeI++%nopeLines.length];
 }
 $('#nope').addEventListener('pointerenter',flee); $('#nope').addEventListener('touchstart',flee,{passive:false});
-$('#nope').addEventListener('click',()=>{toast('Ketahuan bohong. Ini pasti Winnie 😌'); setTimeout(start,900);});
+$('#nope').addEventListener('click',()=>{toast('Winnie kan emang noob 😜'); setTimeout(start,900);});
 $('#yes').onclick=start;
 let started=false;
 function start(){ if(started) return; started=true; audio(); pop(); $('#nope').style.display='none'; go('load'); runLoad(); }
@@ -414,42 +398,36 @@ const PHOTOS=[
   [27,'Kado-kado. Isinya rahasia'],
   [28,'Salah satu hari favoritku'],
 ];
-const list=$('#feedList');
+let top=0; const cards=[];
 PHOTOS.forEach(([n,cap],i)=>{
-  const s=document.createElement('div'); s.className='slide';
-  const likes=(Math.random()*9+1).toFixed(1).replace('.',',');
-  s.innerHTML=`<div class="bg" style="background-image:url(p/${n}.jpg)"></div>
-    <img src="p/${n}.jpg" alt="Foto kita, ${i+1} dari ${PHOTOS.length}" ${i>1?'loading="lazy"':''}>
-    <div class="side"><button class="like" aria-label="Suka foto ini"><span class="ic">🤍</span><span>${likes}rb</span></button>
-      <span><span class="ic" aria-hidden="true">💬</span><br>19</span></div>
-    <div class="cap"><b>@pacarnya.winnie</b><span>${cap}</span><span class="song"><i>♪ Happy Birthday (versi Winnie) · ♪ dinyanyiin pacarnya sepenuh hati</i></span></div>
-    <div class="disc" aria-hidden="true"></div>`;
-  const like=s.querySelector('.like');
-  const setLike=on=>{like.classList.toggle('liked',on);like.querySelector('.ic').textContent=on?'❤️':'🤍';};
-  like.onclick=e=>{e.stopPropagation();setLike(!like.classList.contains('liked'));pop(1000);};
-  let last=0;
-  s.addEventListener('pointerup',e=>{ if(e.target.closest('button')) return; const now=Date.now();
-    if(now-last<320){ setLike(true); pop(1100); const h=document.createElement('div'); h.className='burst'; h.textContent='❤️';
-      const r=s.getBoundingClientRect(); h.style.left=e.clientX-r.left+'px'; h.style.top=e.clientY-r.top+'px'; s.appendChild(h); setTimeout(()=>h.remove(),800); last=0;}
-    else last=now; });
-  list.appendChild(s);
+  const c=document.createElement('div'); c.className='pol';
+  c.style.setProperty('--r',(i%2?1:-1)*(1+Math.random()*4)+'deg'); c.style.zIndex=PHOTOS.length-i;
+  c.innerHTML=`<img src="p/${n}.jpg" alt="Foto kita, ${i+1} dari ${PHOTOS.length}" ${i>2?'loading="lazy"':''}><p>${cap}</p>`;
+  c.onclick=nextPhoto; $('#stack').appendChild(c); cards.push(c);
 });
-const end=document.createElement('div'); end.className='slide end';
-end.innerHTML=`<h2>Udah habis fotonya</h2><p class="lead">Tenang, stok kenangannya masih banyak. Sekarang buka kado dulu.</p><button class="btn pink" id="toGifts">Buka kado 🎁</button>`;
-list.appendChild(end);
-const io=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('act',e.isIntersecting)),{root:list,threshold:.6});
-list.querySelectorAll('.slide').forEach(sl=>io.observe(sl));
-list.addEventListener('scroll',()=>{$('#hint').style.opacity=list.scrollTop>40?0:1;},{passive:true});
+const pcount=()=>$('#pcount').textContent=`${Math.min(top+1,PHOTOS.length)} / ${PHOTOS.length}`;
+function nextPhoto(dir){
+  if(top>=cards.length) return;
+  const c=cards[top++]; c.style.setProperty('--gx',(dir===-1?-1:1)*140+'%'); c.classList.add('gone'); pop(900);
+  if(top===cards.length){ $('#nextPhoto').style.display='none'; $('#toGifts').style.display='inline-block'; confetti(60); $('#pcount').textContent='Udah habis fotonya 🥹'; }
+  else pcount();
+}
+pcount();
+$('#nextPhoto').onclick=()=>nextPhoto(1);
+let sx=null;
+$('#stack').addEventListener('pointerdown',e=>sx=e.clientX);
+$('#stack').addEventListener('pointerup',e=>{ if(sx!==null&&Math.abs(e.clientX-sx)>50){ e.preventDefault(); nextPhoto(e.clientX<sx?-1:1); sx='swiped'; } else sx=null; });
+$('#stack').addEventListener('click',e=>{ if(sx==='swiped'){ e.stopPropagation(); sx=null; } },true);
 $('#toGifts').onclick=()=>{pop();go('gifts');};
 
 /* ---------- gifts ---------- */
-const GIFTS=[['🎁','Kupon peluk','5 menit. Bisa diperpanjang tanpa batas'],
-             ['🎀','Kupon traktir','Makan apa aja, kamu yang pilih tempatnya'],
-             ['🧸','Kupon menang debat','1x. Aku langsung ngalah, gak pakai ngeles']];
+const GIFTS=[['🌷','Sehat selalu','Semoga kamu sehat terus, jarang sakit, dan selalu semangat'],
+             ['📚','Kuliah lancar','Semoga kuliahnya lancar dan semua cita-cita kamu tercapai'],
+             ['✨','Bahagia terus','Semoga kamu selalu bahagia dan banyak ketawa tiap hari']];
 let opened=0;
 GIFTS.forEach(([e,t,d])=>{
-  const g=document.createElement('button'); g.className='gift'; g.setAttribute('aria-label','Buka kado');
-  g.innerHTML=`<div class="in"><div class="f" aria-hidden="true">${e}</div><div class="b"><strong>${t}</strong>${d}<small>berlaku selamanya</small></div></div>`;
+  const g=document.createElement('button'); g.className='gift'; g.setAttribute('aria-label','Buka doa');
+  g.innerHTML=`<div class="in"><div class="f" aria-hidden="true">${e}</div><div class="b"><strong>${t}</strong>${d}<small>aamiin 🤲</small></div></div>`;
   g.onclick=()=>{ if(g.classList.contains('open')) return; g.classList.add('open'); g.setAttribute('aria-label',`${t}: ${d}`); pop(700+opened*200); confetti(50);
     if(++opened===GIFTS.length) $('#giftNext').style.visibility='visible'; };
   $('#giftGrid').appendChild(g);
@@ -480,7 +458,7 @@ $('#scratchNext').onclick=()=>{pop();go('letter');};
 
 /* ---------- letter ---------- */
 const LETTER=[
-  'Winnie sayang,',
+  'My loouvvly girl,',
   'Selamat ulang tahun yang ke-19! Makasih udah lahir ke dunia, terus mau-maunya ketemu dan nemenin aku sampai sekarang.',
   'Makasih juga udah sabar sama aku yang suka telat, suka random, dan sering bikin kamu geleng-geleng. Tiap foto tadi ada ceritanya, dan semuanya jadi seru karena ada kamu.',
   'Semoga umur 19 ini isinya banyak ketawa, kuliahnya lancar, sehat terus, dan semua yang kamu pengen pelan-pelan kesampaian. Aku bakal ada di sebelah kamu buat ngerayain semuanya.',
