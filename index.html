@@ -72,13 +72,24 @@ p.lead{font-size:18px;max-width:30ch;line-height:1.45;font-weight:700}
 @keyframes smoke{from{opacity:.8;transform:translate(-50%,0) scale(1)}to{opacity:0;transform:translate(-30%,-60px) scale(4)}}
 #cakeDone{display:none}
 
-/* photo stack */
-.stack{position:relative;width:min(290px,76vw);aspect-ratio:4/5.3;max-height:60dvh;touch-action:pan-y}
-.pol{position:absolute;inset:0;background:#fff;border:3px solid var(--ink);border-radius:6px;padding:10px 10px 0;box-shadow:0 6px 0 var(--ink);
-  display:flex;flex-direction:column;transform:rotate(var(--r));transition:transform .55s cubic-bezier(.3,1.2,.5,1),opacity .55s;user-select:none}
-.pol img{width:100%;flex:1;min-height:0;object-fit:cover;border:2px solid var(--ink);border-radius:3px;-webkit-user-drag:none;pointer-events:none}
-.pol p{font-family:var(--hand);font-weight:700;font-size:clamp(19px,5.4vw,24px);line-height:1.1;padding:8px 4px 10px;min-height:62px;display:grid;place-items:center}
-.pol.gone{transform:translate(var(--gx),-30px) rotate(calc(var(--r) * 6));opacity:0;pointer-events:none}
+/* scrapbook */
+.stack{position:relative;width:min(300px,78vw);aspect-ratio:4/5.4;max-height:60dvh;perspective:1400px;touch-action:pan-y}
+.stack::before{content:"";position:absolute;inset:6px -8px -8px 6px;background:#d9c3a0;border:3px solid var(--ink);border-radius:4px 14px 14px 4px;box-shadow:0 6px 0 var(--ink)}
+.pol{position:absolute;inset:0;border:3px solid var(--ink);border-radius:4px 14px 14px 4px;padding:26px 18px 12px 28px;
+  background:radial-gradient(circle,#c9b089 1.2px,transparent 1.6px) 0 0/16px 16px,#f6ead2;
+  display:flex;flex-direction:column;align-items:center;transform-origin:0 50%;transition:transform .8s cubic-bezier(.6,.05,.3,1),opacity .2s .65s;user-select:none;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.pol::before{content:"";position:absolute;left:6px;top:14px;bottom:14px;width:10px;background:radial-gradient(circle,var(--ink) 0 3px,transparent 3.5px) 0 0/10px 22px}
+.pol .ph{position:relative;flex:1;min-height:0;width:100%;background:#fff;border:2px solid var(--ink);padding:8px 8px 0;transform:rotate(var(--r));box-shadow:3px 4px 0 #0002;display:flex;flex-direction:column}
+.pol .ph::after{content:"";position:absolute;top:-12px;left:50%;width:86px;height:24px;margin-left:-43px;background:var(--tape);opacity:.85;transform:rotate(calc(var(--r) * -2));
+  background-image:repeating-linear-gradient(45deg,#fff5 0 6px,transparent 6px 12px)}
+.pol img{width:100%;flex:1;min-height:0;object-fit:cover;-webkit-user-drag:none;pointer-events:none}
+.pol p{font-family:var(--hand);font-weight:700;font-size:clamp(19px,5.2vw,23px);line-height:1.1;padding:6px 2px 8px;min-height:58px;display:grid;place-items:center;text-align:center}
+.pol .stk{position:absolute;right:8px;bottom:6px;font-size:30px;transform:rotate(14deg)}
+.pol.gone{transform:rotateY(-165deg);opacity:0}
+.pol.cover{background:radial-gradient(circle,#fff4 1.5px,transparent 2px) 0 0/18px 18px,var(--pink);color:#fff;justify-content:center;gap:10px;text-align:center}
+.pol.cover::before{background:radial-gradient(circle,#fff 0 3px,transparent 3.5px) 0 0/10px 22px}
+.cover h3{font-family:var(--display);font-weight:400;font-size:clamp(34px,10vw,46px);line-height:1;-webkit-text-stroke:2px var(--ink);paint-order:stroke fill}
+.cover .lbl{background:var(--paper);color:var(--ink);border:3px solid var(--ink);border-radius:10px;padding:6px 12px;font-family:var(--hand);font-size:24px;font-weight:700;transform:rotate(-3deg)}
 #pcount{font-weight:900}
 #toGifts{display:none}
 
@@ -190,10 +201,10 @@ p.lead{font-size:18px;max-width:30ch;line-height:1.45;font-weight:700}
 </section>
 
 <section class="scene" id="feed">
-  <h2>Foto-foto kita</h2>
+  <h2>Kenangan kita</h2>
   <p class="lead" id="pcount" aria-live="polite"></p>
   <div class="stack" id="stack"></div>
-  <button class="btn pink" id="nextPhoto">Foto berikutnya 💗</button>
+  <button class="btn pink" id="nextPhoto">Balik halaman 📖</button>
   <button class="btn pink" id="toGifts">Lanjut 🙏</button>
 </section>
 
@@ -399,24 +410,28 @@ const PHOTOS=[
   [28,'Salah satu hari favoritku'],
 ];
 let top=0; const cards=[];
+const TAPES=['#ffb3d9','#9ee6ff','#ffe98a','#b8f5d6','#d9c2ff'], STK=['💗','🌸','⭐','🎀','🐱','✨','🍓','🌷'];
+const cov=document.createElement('div'); cov.className='pol cover'; cov.style.zIndex=PHOTOS.length+1;
+cov.innerHTML='<h3>Scrapbook<br>kita</h3><span class="lbl">Winnie & aku 💗</span><p>tap atau geser buat buka</p>';
+cov.onclick=nextPhoto; $('#stack').appendChild(cov); cards.push(cov);
 PHOTOS.forEach(([n,cap],i)=>{
-  const c=document.createElement('div'); c.className='pol';
-  c.style.setProperty('--r',(i%2?1:-1)*(1+Math.random()*4)+'deg'); c.style.zIndex=PHOTOS.length-i;
-  c.innerHTML=`<img src="p/${n}.jpg" alt="Foto kita, ${i+1} dari ${PHOTOS.length}" ${i>2?'loading="lazy"':''}><p>${cap}</p>`;
+  const c=document.createElement('div'); c.className='pol'; c.style.zIndex=PHOTOS.length-i;
+  c.style.setProperty('--r',(i%2?1:-1)*(1+Math.random()*3)+'deg'); c.style.setProperty('--tape',TAPES[i%TAPES.length]);
+  c.innerHTML=`<div class="ph"><img src="p/${n}.jpg" alt="Foto kita, ${i+1} dari ${PHOTOS.length}" ${i>2?'loading="lazy"':''}><p>${cap}</p></div><span class="stk" aria-hidden="true">${STK[i%STK.length]}</span>`;
   c.onclick=nextPhoto; $('#stack').appendChild(c); cards.push(c);
 });
-const pcount=()=>$('#pcount').textContent=`${Math.min(top+1,PHOTOS.length)} / ${PHOTOS.length}`;
+const pcount=()=>$('#pcount').textContent=top?`Halaman ${top} / ${PHOTOS.length}`:'Buka bukunya 📖';
 function nextPhoto(dir){
   if(top>=cards.length) return;
-  const c=cards[top++]; c.style.setProperty('--gx',(dir===-1?-1:1)*140+'%'); c.classList.add('gone'); pop(900);
-  if(top===cards.length){ $('#nextPhoto').style.display='none'; $('#toGifts').style.display='inline-block'; confetti(60); $('#pcount').textContent='Udah habis fotonya 🥹'; }
+  const c=cards[top++]; c.classList.add('gone'); pop(900);
+  if(top===cards.length){ $('#nextPhoto').style.display='none'; $('#toGifts').style.display='inline-block'; confetti(60); $('#pcount').textContent='Tamat… untuk sekarang 🥹'; }
   else pcount();
 }
 pcount();
 $('#nextPhoto').onclick=()=>nextPhoto(1);
 let sx=null;
 $('#stack').addEventListener('pointerdown',e=>sx=e.clientX);
-$('#stack').addEventListener('pointerup',e=>{ if(sx!==null&&Math.abs(e.clientX-sx)>50){ e.preventDefault(); nextPhoto(e.clientX<sx?-1:1); sx='swiped'; } else sx=null; });
+$('#stack').addEventListener('pointerup',e=>{ if(sx!==null&&Math.abs(e.clientX-sx)>50){ e.preventDefault(); nextPhoto(); sx='swiped'; } else sx=null; });
 $('#stack').addEventListener('click',e=>{ if(sx==='swiped'){ e.stopPropagation(); sx=null; } },true);
 $('#toGifts').onclick=()=>{pop();go('gifts');};
 
