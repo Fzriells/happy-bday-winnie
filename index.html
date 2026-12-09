@@ -94,7 +94,7 @@ p.lead{font-size:18px;max-width:30ch;line-height:1.45;font-weight:700}
 #toGifts{display:none}
 
 /* gifts */
-.gifts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;width:min(520px,100%)}
+.gifts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;width:min(640px,100%)}
 .gift{aspect-ratio:3/4;perspective:800px;border:0;background:none;padding:0}
 .gift .in{position:relative;width:100%;height:100%;transition:transform .6s cubic-bezier(.3,1.4,.5,1);transform-style:preserve-3d}
 .gift.open .in{transform:rotateY(180deg)}
@@ -107,7 +107,7 @@ p.lead{font-size:18px;max-width:30ch;line-height:1.45;font-weight:700}
 .gift .b{background:var(--paper);transform:rotateY(180deg);border-style:dashed;font-size:clamp(12px,3.4vw,15px);font-weight:800;line-height:1.25;gap:4px}
 .gift .b strong{font-family:var(--display);font-weight:400;font-size:clamp(15px,4.4vw,20px);color:var(--pink)}
 #giftNext{visibility:hidden}
-@media (max-width:519px){.gifts{grid-template-columns:1fr;max-width:330px}.gift{aspect-ratio:auto;height:min(118px,14dvh)}.gift .b{font-size:15px}.gift .b strong{font-size:21px}}
+@media (max-width:519px){.gifts{grid-template-columns:1fr 1fr;max-width:340px}.gift{aspect-ratio:auto;height:min(190px,25dvh)}.gift .b{font-size:13px;padding:8px}.gift .b strong{font-size:17px}}
 
 /* letter */
 .env{position:relative;width:min(300px,82vw);aspect-ratio:3/2;background:var(--pink);border:3px solid var(--ink);border-radius:12px;box-shadow:0 6px 0 var(--ink);cursor:pointer}
@@ -170,7 +170,7 @@ p.lead{font-size:18px;max-width:30ch;line-height:1.45;font-weight:700}
   <span class="float" aria-hidden="true" style="top:30%;left:4%;font-size:26px;animation-delay:-1.5s">⭐</span><span class="float" aria-hidden="true" style="bottom:30%;right:4%;font-size:26px;animation-delay:-2.5s">✨</span>
   <span class="sticker">📦 ada kiriman spesial</span>
   <h1>Kamu<span>siapa?</span></h1>
-  <p class="lead">Sebelum dibuka, jawab jujur dulu ya</p>
+  <p class="lead">Eits, jawab jujur dulu sebelum lanjut 🤨</p>
   <div class="row">
     <button class="btn pink" id="yes">Aku Winnie 💗</button>
     <button class="btn ghost" id="nope">Aku noob 🤓</button>
@@ -178,13 +178,13 @@ p.lead{font-size:18px;max-width:30ch;line-height:1.45;font-weight:700}
 </section>
 
 <section class="scene" id="load">
-  <h2>Bentar ya…</h2>
+  <h2>Sabar yaa…</h2>
   <div class="bar" role="progressbar" aria-label="Memuat kejutan" aria-valuemin="0" aria-valuemax="100"><i></i></div>
   <p id="loadMsg" aria-live="polite"></p>
 </section>
 
 <section class="scene" id="cake">
-  <h2 id="cakeTitle">Make a wish dulu,<br>terus tiup lilinnya</h2>
+  <h2 id="cakeTitle">Make a wish dulu,<br>abis itu tiup lilinnya</h2>
   <div class="cake" id="cakeArt" aria-hidden="true">
     <div class="glow"></div><div class="plate"></div><div class="tier t1"></div><div class="tier t2"></div>
     <div class="candles">
@@ -194,40 +194,40 @@ p.lead{font-size:18px;max-width:30ch;line-height:1.45;font-weight:700}
   </div>
   <div class="row" id="blowBtns">
     <button class="btn sky" id="blowMic">🎤 Tiup beneran</button>
-    <button class="btn" id="blowTap">👆 Tiup pakai jari</button>
+    <button class="btn" id="blowTap">👆 Tiup pake jari</button>
   </div>
   <p id="micMsg" class="lead" aria-live="polite"></p>
-  <button class="btn pink" id="cakeDone">Lihat foto-foto kita</button>
+  <button class="btn pink" id="cakeDone">Liat kenangan kita yuk</button>
 </section>
 
 <section class="scene" id="feed">
-  <h2>Kenangan kita</h2>
+  <h2>Our little scrapbook</h2>
   <p class="lead" id="pcount" aria-live="polite"></p>
   <div class="stack" id="stack"></div>
   <button class="btn pink" id="nextPhoto">Balik halaman 📖</button>
-  <button class="btn pink" id="toGifts">Lanjut 🙏</button>
+  <button class="btn pink" id="toGifts">Next dong 👉</button>
 </section>
 
 <section class="scene" id="gifts">
-  <h2>Doa buat kamu</h2>
-  <p class="lead">Ada tiga. Buka semuanya ya.</p>
+  <h2>Buat kamu</h2>
+  <p class="lead">Ada empat, buka semua yaa</p>
   <div class="gifts" id="giftGrid"></div>
-  <button class="btn pink" id="giftNext">Eh, masih ada satu lagi 👀</button>
+  <button class="btn pink" id="giftNext">Eh, masih ada lagi 👀</button>
 </section>
 
 <section class="scene" id="scratch">
-  <h2>Hadiah utama</h2>
-  <p class="lead">Gosok kartunya pakai jari ✨</p>
-  <div class="scratch"><img src="p/7.jpg" alt="Foto kita berdua senyum lebar"><p>Hadiahnya: aku, buat kamu, selamanya 😎</p><canvas id="scr" aria-hidden="true"></canvas></div>
-  <button class="btn ghost" id="scratchSkip">Buka langsung</button>
-  <button class="btn pink" id="scratchNext">Masih ada surat 💌</button>
+  <h2>Hadiah utamanya</h2>
+  <p class="lead">Gosok pake jari ✨</p>
+  <div class="scratch"><img src="p/7.jpg" alt="Foto kita berdua senyum lebar"><p>Hadiahnya: aku. Buat kamu, selamanya 😎</p><canvas id="scr" aria-hidden="true"></canvas></div>
+  <button class="btn ghost" id="scratchSkip">Langsung buka aja</button>
+  <button class="btn pink" id="scratchNext">Ada surat nih 💌</button>
 </section>
 
 <section class="scene" id="letter">
-  <h2 id="letterTitle">Ada surat buat kamu</h2>
+  <h2 id="letterTitle">Surat buat kamu</h2>
   <div class="env" id="env" role="button" tabindex="0" aria-label="Buka surat"><span class="seal">💌</span></div>
   <div class="paper" id="paper" aria-live="polite"></div>
-  <button class="btn pink" id="letterNext">Satu lagi…</button>
+  <button class="btn pink" id="letterNext">Satu lagi dong…</button>
 </section>
 
 <section class="scene" id="final">
@@ -235,12 +235,12 @@ p.lead{font-size:18px;max-width:30ch;line-height:1.45;font-weight:700}
   <h1>Happy 19th, Winnie!</h1>
   <div class="vid"><video id="vid" src="v.mp4" playsinline loop controls preload="metadata"></video></div>
   <div class="love">
-    <label for="loveRange">Seberapa sayang aku ke kamu?</label>
+    <label for="loveRange">Seberapa sayang aku sama kamu?</label>
     <input type="range" id="loveRange" min="0" max="100" value="0">
     <div id="loveVal" aria-live="polite">0%</div>
   </div>
   <div class="row">
-    <button class="btn sky" id="replaySong">🎵 Putar lagunya lagi</button>
+    <button class="btn sky" id="replaySong">🎵 Puter lagunya lagi</button>
     <button class="btn ghost" id="restart">Ulang dari awal</button>
   </div>
 </section>
@@ -346,7 +346,7 @@ let started=false;
 function start(){ if(started) return; started=true; audio(); pop(); $('#nope').style.display='none'; go('load'); runLoad(); }
 
 /* ---------- loading ---------- */
-const LMSG=['Ngumpulin foto-foto aib kamu…','Nyari lilin angka 1 sama 9…','Ngitung berapa kali kamu bilang "terserah"…','Ngelap ingus terharu…','Siap!'];
+const LMSG=['Lagi ngumpulin foto aib kamu…','Nyari lilin angka 1 sama 9…','Ngitung berapa kali kamu bilang "terserah"…','Bentar, lagi terharu dulu…','Udah siap nih!'];
 function runLoad(){
   let i=0; const bar=$('.bar i'), pb=$('.bar');
   const step=()=>{ $('#loadMsg').textContent=LMSG[i]; const pct=Math.round((i+1)/LMSG.length*100); bar.style.width=pct+'%'; pb.setAttribute('aria-valuenow',pct);
@@ -373,20 +373,20 @@ $('#blowMic').onclick=async()=>{
     micStream=await navigator.mediaDevices.getUserMedia({audio:true});
     const a=audio(), an=a.createAnalyser(); an.fftSize=1024; a.createMediaStreamSource(micStream).connect(an);
     const buf=new Uint8Array(an.fftSize); let hits=0;
-    $('#micMsg').textContent='Oke, tiup ke mic HP sekarang! 💨';
+    $('#micMsg').textContent='Gas, tiup ke mic HP sekarang! 💨';
     const listen=()=>{ if(blown) return; an.getByteTimeDomainData(buf);
       let s=0; for(const v of buf){const x=(v-128)/128; s+=x*x;} const rms=Math.sqrt(s/buf.length);
       hits = rms>.12 ? hits+1 : Math.max(0,hits-1);
       if(hits>8) blow(); else requestAnimationFrame(listen); };
     listen();
-  }catch(e){ try{ if(navigator.audioSession) navigator.audioSession.type='playback'; }catch(_){} $('#micMsg').textContent='Mic-nya gak bisa dipakai. Tiup pakai jari aja ya 👆'; }
+  }catch(e){ try{ if(navigator.audioSession) navigator.audioSession.type='playback'; }catch(_){} $('#micMsg').textContent='Yah mic-nya gak bisa. Pake jari aja ya 👆'; }
 };
 $('#cakeDone').onclick=()=>{ pop(); go('feed'); };
 
 /* ---------- photo feed ---------- */
 const PHOTOS=[
   [0,'Kita versi kucing. Mirip banget, gak usah protes 🐱'],
-  [1,'Filter ini gak adil. Kamu tetap lucu, aku jadi monster'],
+  [1,'Filter ini gak adil. Kamu tetep lucu, aku jadi monster'],
   [2,'Baru sadar kacamataku segede itu'],
   [9,'Batikan bareng, kayak mau kondangan'],
   [7,'Senyum paling lebar se-Indonesia'],
@@ -396,16 +396,16 @@ const PHOTOS=[
   [12,'Ekspresi kamu tiap aku telat jemput'],
   [11,'Main kartu. Kamu pasti curang'],
   [13,'Pamer kartu langka, sombong dikit'],
-  [14,'Kencan di kafe, aku pura-pura kalem'],
+  [14,'Nge-date di kafe, aku sok kalem'],
   [15,'Pose formal, dalam hati pengen ketawa'],
   [18,'Selfie di spion. Safety first, gaya nomor satu'],
   [20,'Photobox: 4 frame, 4 kelakuan'],
-  [19,'Kita kalau udah main filter'],
+  [19,'Kita kalo udah main filter'],
   [21,'Cermin antik, pasangan antik'],
-  [23,'Kamu sibuk foto, aku sibuk lihatin kamu'],
-  [22,'Selfie miring, sayangnya tetap lurus'],
+  [23,'Kamu sibuk foto, aku sibuk liatin kamu'],
+  [22,'Selfie miring, sayangnya tetep lurus'],
   [25,'Kolase random tapi sayang'],
-  [26,'Kencan ternikmat: mie + kamu 🍜'],
+  [26,'Date paling enak: mie + kamu 🍜'],
   [27,'Kado-kado. Isinya rahasia'],
   [28,'Salah satu hari favoritku'],
 ];
@@ -420,11 +420,11 @@ PHOTOS.forEach(([n,cap],i)=>{
   c.innerHTML=`<div class="ph"><img src="p/${n}.jpg" alt="Foto kita, ${i+1} dari ${PHOTOS.length}" ${i>2?'loading="lazy"':''}><p>${cap}</p></div><span class="stk" aria-hidden="true">${STK[i%STK.length]}</span>`;
   c.onclick=nextPhoto; $('#stack').appendChild(c); cards.push(c);
 });
-const pcount=()=>$('#pcount').textContent=top?`Halaman ${top} / ${PHOTOS.length}`:'Buka bukunya 📖';
+const pcount=()=>$('#pcount').textContent=top?`Halaman ${top} / ${PHOTOS.length}`:'Buka bukunya dong 📖';
 function nextPhoto(dir){
   if(top>=cards.length) return;
   const c=cards[top++]; c.classList.add('gone'); pop(900);
-  if(top===cards.length){ $('#nextPhoto').style.display='none'; $('#toGifts').style.display='inline-block'; confetti(60); $('#pcount').textContent='Tamat… untuk sekarang 🥹'; }
+  if(top===cards.length){ $('#nextPhoto').style.display='none'; $('#toGifts').style.display='inline-block'; confetti(60); $('#pcount').textContent='Segini dulu, sisanya kita bikin bareng 🥹'; }
   else pcount();
 }
 pcount();
@@ -436,13 +436,14 @@ $('#stack').addEventListener('click',e=>{ if(sx==='swiped'){ e.stopPropagation()
 $('#toGifts').onclick=()=>{pop();go('gifts');};
 
 /* ---------- gifts ---------- */
-const GIFTS=[['🌷','Sehat selalu','Semoga kamu sehat terus, jarang sakit, dan selalu semangat'],
-             ['📚','Kuliah lancar','Semoga kuliahnya lancar dan semua cita-cita kamu tercapai'],
-             ['✨','Bahagia terus','Semoga kamu selalu bahagia dan banyak ketawa tiap hari']];
+const GIFTS=[['🤗','Voucher peluk','Bisa dipake kapan aja, gak ada expired-nya','berlaku selamanya'],
+             ['🌷','Semoga awet','Semoga kita bisa bareng terus, sebaik ini, bahkan lebih','aamiin 🤲'],
+             ['🫶','Semoga makin ngerti','Semoga makin jarang berantem, kalaupun iya cepet baikan','aamiin 🤲'],
+             ['✨','Semoga kesampean','Semoga mimpi-mimpi kita bisa kejadian bareng-bareng','aamiin 🤲']];
 let opened=0;
-GIFTS.forEach(([e,t,d])=>{
-  const g=document.createElement('button'); g.className='gift'; g.setAttribute('aria-label','Buka doa');
-  g.innerHTML=`<div class="in"><div class="f" aria-hidden="true">${e}</div><div class="b"><strong>${t}</strong>${d}<small>aamiin 🤲</small></div></div>`;
+GIFTS.forEach(([e,t,d,f])=>{
+  const g=document.createElement('button'); g.className='gift'; g.setAttribute('aria-label','Buka kartu');
+  g.innerHTML=`<div class="in"><div class="f" aria-hidden="true">${e}</div><div class="b"><strong>${t}</strong>${d}<small>${f}</small></div></div>`;
   g.onclick=()=>{ if(g.classList.contains('open')) return; g.classList.add('open'); g.setAttribute('aria-label',`${t}: ${d}`); pop(700+opened*200); confetti(50);
     if(++opened===GIFTS.length) $('#giftNext').style.visibility='visible'; };
   $('#giftGrid').appendChild(g);
@@ -474,10 +475,11 @@ $('#scratchNext').onclick=()=>{pop();go('letter');};
 /* ---------- letter ---------- */
 const LETTER=[
   'My loouvvly girl,',
-  'Selamat ulang tahun yang ke-19! Makasih udah lahir ke dunia, terus mau-maunya ketemu dan nemenin aku sampai sekarang.',
-  'Makasih juga udah sabar sama aku yang suka telat, suka random, dan sering bikin kamu geleng-geleng. Tiap foto tadi ada ceritanya, dan semuanya jadi seru karena ada kamu.',
-  'Semoga umur 19 ini isinya banyak ketawa, kuliahnya lancar, sehat terus, dan semua yang kamu pengen pelan-pelan kesampaian. Aku bakal ada di sebelah kamu buat ngerayain semuanya.',
-  'Aku sayang kamu, hari ini dan seterusnya.',
+  'Happy 19th birthday sayangg! Makasih udah lahir, terus mau-maunya ketemu aku dan nemenin aku sampe sekarang.',
+  'Makasih juga udah sabar sama aku yang suka telat, suka random, dan sering bikin kamu geleng-geleng. Semua foto tadi ada ceritanya, dan semuanya seru gara-gara ada kamu.',
+  'Semoga umur 19 kamu isinya ketawa mulu, kuliahnya lancar, sehat terus, dan semua yang kamu pengen pelan-pelan kesampean. Aku bakal tetep di sebelah kamu buat ngerayain semuanya.',
+  'Semoga kita ke depannya bisa sebaik ini terus, malah makin baik lagi.',
+  'Love you, hari ini, besok, dan seterusnya.',
   '— dari aku 💗'
 ];
 let typing=false;
