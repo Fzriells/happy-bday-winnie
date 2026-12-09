@@ -76,7 +76,7 @@ p.lead{font-size:18px;max-width:30ch;line-height:1.45;font-weight:700}
 #feed{padding:0;gap:0;justify-content:flex-start}
 .feed{position:absolute;inset:0;overflow-y:auto;scroll-snap-type:y mandatory;overscroll-behavior:contain;scrollbar-width:none}
 .feed::-webkit-scrollbar{display:none}
-.slide{position:relative;height:100dvh;scroll-snap-align:start;scroll-snap-stop:always;overflow:hidden;background:var(--ink)}
+.slide{position:relative;height:100vh;height:100dvh;scroll-snap-align:start;scroll-snap-stop:always;overflow:hidden;background:var(--ink)}
 .slide .bg{position:absolute;inset:-30px;background-size:cover;background-position:center;filter:blur(24px) brightness(.65)}
 .slide img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;user-select:none;-webkit-user-drag:none}
 .slide::after{content:"";position:absolute;inset:auto 0 0 0;height:45%;background:linear-gradient(transparent,#000a);pointer-events:none}
@@ -259,7 +259,8 @@ p.lead{font-size:18px;max-width:30ch;line-height:1.45;font-weight:700}
 const $ = s => document.querySelector(s);
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 function swap(id){document.querySelectorAll('.scene').forEach(s=>s.classList.toggle('on',s.id===id));}
-function go(id,after){ const w=$('#wipe'); if(reduce){swap(id);after&&after();return;}
+let busy=false;
+function go(id,after){ if(busy) return; const w=$('#wipe'); if(reduce){swap(id);after&&after();return;} busy=true; setTimeout(()=>busy=false,900);
   w.style.transition='clip-path .42s cubic-bezier(.7,0,.3,1)'; w.style.clipPath='circle(150% at 50% 50%)';
   setTimeout(()=>{ swap(id); after&&after(); w.style.clipPath='circle(0% at 50% 50%)'; },460); }
 document.addEventListener('pointerdown',e=>{ if(reduce||e.target.id==='scr') return;
@@ -270,7 +271,7 @@ document.addEventListener('pointerdown',e=>{ if(reduce||e.target.id==='scr') ret
 let toastT; function toast(t){const el=$('#toast');el.textContent=t;el.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>el.classList.remove('show'),2600);}
 
 /* ---------- music: Happy Birthday as a music box (WebAudio, no file) ---------- */
-let ac, muted=false, songTimer;
+let ac, muted=false;
 const N={G4:392,A4:440,B4:493.9,C5:523.3,D5:587.3,E5:659.3,F5:698.5,G5:784};
 const SONG=[['G4',.75],['G4',.25],['A4',1],['G4',1],['C5',1],['B4',2],
   ['G4',.75],['G4',.25],['A4',1],['G4',1],['D5',1],['C5',2],
@@ -346,7 +347,8 @@ function flee(e){
 $('#nope').addEventListener('pointerenter',flee); $('#nope').addEventListener('touchstart',flee,{passive:false});
 $('#nope').addEventListener('click',()=>{toast('Ketahuan bohong. Ini pasti Winnie 😌'); setTimeout(start,900);});
 $('#yes').onclick=start;
-function start(){ audio(); pop(); $('#nope').style.display='none'; go('load'); runLoad(); }
+let started=false;
+function start(){ if(started) return; started=true; audio(); pop(); $('#nope').style.display='none'; go('load'); runLoad(); }
 
 /* ---------- loading ---------- */
 const LMSG=['Ngumpulin foto-foto aib kamu…','Nyari lilin angka 1 sama 9…','Ngitung berapa kali kamu bilang "terserah"…','Ngelap ingus terharu…','Siap!'];
@@ -370,6 +372,7 @@ function blow(){
 $('#blowTap').onclick=blow;
 $('#cakeArt').addEventListener('click',blow);
 $('#blowMic').onclick=async()=>{
+  $('#blowMic').disabled=true;
   try{
     try{ if(navigator.audioSession) navigator.audioSession.type='play-and-record'; }catch(e){}
     micStream=await navigator.mediaDevices.getUserMedia({audio:true});
@@ -381,7 +384,7 @@ $('#blowMic').onclick=async()=>{
       hits = rms>.12 ? hits+1 : Math.max(0,hits-1);
       if(hits>8) blow(); else requestAnimationFrame(listen); };
     listen();
-  }catch(e){ $('#micMsg').textContent='Mic-nya gak bisa dipakai. Tiup pakai jari aja ya 👆'; }
+  }catch(e){ try{ if(navigator.audioSession) navigator.audioSession.type='playback'; }catch(_){} $('#micMsg').textContent='Mic-nya gak bisa dipakai. Tiup pakai jari aja ya 👆'; }
 };
 $('#cakeDone').onclick=()=>{ pop(); go('feed'); };
 
@@ -456,14 +459,14 @@ $('#giftNext').onclick=()=>{pop();go('scratch',initScratch);};
 /* ---------- scratch card ---------- */
 let scrDone=false;
 function initScratch(){
-  const c=$('#scr'), r=c.getBoundingClientRect(), d=devicePixelRatio||1, x=c.getContext('2d',{willReadFrequently:true});
+  const c=$('#scr'), r={width:c.offsetWidth,height:c.offsetHeight}, d=devicePixelRatio||1, x=c.getContext('2d',{willReadFrequently:true});
   c.width=r.width*d; c.height=r.height*d; x.scale(d,d);
   const g=x.createLinearGradient(0,0,r.width,r.height); g.addColorStop(0,'#c3c3d4'); g.addColorStop(.5,'#f6f6fc'); g.addColorStop(1,'#a6a6bb');
   x.fillStyle=g; x.fillRect(0,0,r.width,r.height);
   x.fillStyle='#2b1b4a'; x.font='900 24px Nunito, sans-serif'; x.textAlign='center'; x.fillText('Gosok di sini ✨',r.width/2,r.height/2);
   x.globalCompositeOperation='destination-out'; x.lineWidth=46; x.lineCap='round'; x.lineJoin='round';
   let down=false,last=null,n=0;
-  const pt=e=>{const b=c.getBoundingClientRect();return[e.clientX-b.left,e.clientY-b.top];};
+  const pt=e=>{const b=c.getBoundingClientRect(), k=c.offsetWidth/b.width;return[(e.clientX-b.left)*k,(e.clientY-b.top)*k];};
   const check=()=>{ const px=x.getImageData(0,0,c.width,c.height).data; let clear=0,tot=0;
     for(let i=3;i<px.length;i+=160){tot++; if(px[i]===0) clear++;} if(clear/tot>.5) reveal(); };
   c.onpointerdown=e=>{down=true;last=pt(e);c.setPointerCapture(e.pointerId);};
