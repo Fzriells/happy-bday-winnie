@@ -75,19 +75,19 @@ p.lead{font-size:18px;max-width:30ch;line-height:1.45;font-weight:700}
 /* scrapbook */
 .stack{position:relative;width:min(300px,78vw);aspect-ratio:4/5.4;max-height:60dvh;perspective:1400px;touch-action:pan-y}
 .stack::before{content:"";position:absolute;inset:6px -8px -8px 6px;background:#d9c3a0;border:3px solid var(--ink);border-radius:4px 14px 14px 4px;box-shadow:0 6px 0 var(--ink)}
-.pol{position:absolute;inset:0;border:3px solid var(--ink);border-radius:4px 14px 14px 4px;padding:26px 18px 12px 28px;
+.pg{position:absolute;inset:0;border:3px solid var(--ink);border-radius:4px 14px 14px 4px;padding:26px 18px 12px 28px;
   background:radial-gradient(circle,#c9b089 1.2px,transparent 1.6px) 0 0/16px 16px,#f6ead2;
   display:flex;flex-direction:column;align-items:center;transform-origin:0 50%;transition:transform .8s cubic-bezier(.6,.05,.3,1),opacity .2s .65s;user-select:none;backface-visibility:hidden;-webkit-backface-visibility:hidden}
-.pol::before{content:"";position:absolute;left:6px;top:14px;bottom:14px;width:10px;background:radial-gradient(circle,var(--ink) 0 3px,transparent 3.5px) 0 0/10px 22px}
-.pol .ph{position:relative;flex:1;min-height:0;width:100%;background:#fff;border:2px solid var(--ink);padding:8px 8px 0;transform:rotate(var(--r));box-shadow:3px 4px 0 #0002;display:flex;flex-direction:column}
-.pol .ph::after{content:"";position:absolute;top:-12px;left:50%;width:86px;height:24px;margin-left:-43px;background:var(--tape);opacity:.85;transform:rotate(calc(var(--r) * -2));
+.pg::before{content:"";position:absolute;left:6px;top:14px;bottom:14px;width:10px;background:radial-gradient(circle,var(--ink) 0 3px,transparent 3.5px) 0 0/10px 22px}
+.pg .ph{position:relative;flex:1;min-height:0;width:100%;background:#fff;border:2px solid var(--ink);padding:8px 8px 0;transform:rotate(var(--r));box-shadow:3px 4px 0 #0002;display:flex;flex-direction:column}
+.pg .ph::after{content:"";position:absolute;top:-12px;left:50%;width:86px;height:24px;margin-left:-43px;background:var(--tape);opacity:.85;transform:rotate(calc(var(--r) * -2));
   background-image:repeating-linear-gradient(45deg,#fff5 0 6px,transparent 6px 12px)}
-.pol img{width:100%;flex:1;min-height:0;object-fit:cover;-webkit-user-drag:none;pointer-events:none}
-.pol p{font-family:var(--hand);font-weight:700;font-size:clamp(19px,5.2vw,23px);line-height:1.1;padding:6px 2px 8px;min-height:58px;display:grid;place-items:center;text-align:center}
-.pol .stk{position:absolute;right:8px;bottom:6px;font-size:30px;transform:rotate(14deg)}
-.pol.gone{transform:rotateY(-165deg);opacity:0}
-.pol.cover{background:radial-gradient(circle,#fff4 1.5px,transparent 2px) 0 0/18px 18px,var(--pink);color:#fff;justify-content:center;gap:10px;text-align:center}
-.pol.cover::before{background:radial-gradient(circle,#fff 0 3px,transparent 3.5px) 0 0/10px 22px}
+.pg img{width:100%;flex:1;min-height:0;object-fit:cover;-webkit-user-drag:none;pointer-events:none}
+.pg p{font-family:var(--hand);font-weight:700;font-size:clamp(19px,5.2vw,23px);line-height:1.1;padding:6px 2px 8px;min-height:58px;display:grid;place-items:center;text-align:center}
+.pg .stk{position:absolute;right:8px;bottom:6px;font-size:30px;transform:rotate(14deg)}
+.pg.gone{transform:rotateY(-165deg);opacity:0}
+.pg.cover{background:radial-gradient(circle,#fff4 1.5px,transparent 2px) 0 0/18px 18px,var(--pink);color:#fff;justify-content:center;gap:10px;text-align:center}
+.pg.cover::before{background:radial-gradient(circle,#fff 0 3px,transparent 3.5px) 0 0/10px 22px}
 .cover h3{font-family:var(--display);font-weight:400;font-size:clamp(34px,10vw,46px);line-height:1;-webkit-text-stroke:2px var(--ink);paint-order:stroke fill}
 .cover .lbl{background:var(--paper);color:var(--ink);border:3px solid var(--ink);border-radius:10px;padding:6px 12px;font-family:var(--hand);font-size:24px;font-weight:700;transform:rotate(-3deg)}
 #pcount{font-weight:900}
@@ -411,11 +411,11 @@ const PHOTOS=[
 ];
 let pg=0; const cards=[];
 const TAPES=['#ffb3d9','#9ee6ff','#ffe98a','#b8f5d6','#d9c2ff'], STK=['💗','🌸','⭐','🎀','🐱','✨','🍓','🌷'];
-const cov=document.createElement('div'); cov.className='pol cover'; cov.style.zIndex=PHOTOS.length+1;
+const cov=document.createElement('div'); cov.className='pg cover'; cov.style.zIndex=PHOTOS.length+1;
 cov.innerHTML='<h3>Scrapbook<br>kita</h3><span class="lbl">Winnie & aku 💗</span><p>tap atau geser buat buka</p>';
 cov.onclick=nextPhoto; $('#stack').appendChild(cov); cards.push(cov);
 PHOTOS.forEach(([n,cap],i)=>{
-  const c=document.createElement('div'); c.className='pol'; c.style.zIndex=PHOTOS.length-i;
+  const c=document.createElement('div'); c.className='pg'; c.style.zIndex=PHOTOS.length-i;
   c.style.setProperty('--r',(i%2?1:-1)*(1+Math.random()*3)+'deg'); c.style.setProperty('--tape',TAPES[i%TAPES.length]);
   c.innerHTML=`<div class="ph"><img src="p/${n}.jpg" alt="Foto kita, ${i+1} dari ${PHOTOS.length}" ${i>2?'loading="lazy"':''}><p>${cap}</p></div><span class="stk" aria-hidden="true">${STK[i%STK.length]}</span>`;
   c.onclick=nextPhoto; $('#stack').appendChild(c); cards.push(c);
