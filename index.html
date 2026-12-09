@@ -6,6 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Happy 19th, Winnie</title>
 <meta name="theme-color" content="#f3e8ff">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎂</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Caveat:wght@500;700&family=Nunito:wght@500;700;900&display=swap" rel="stylesheet">
@@ -78,10 +79,11 @@ p.lead{font-size:18px;max-width:30ch;line-height:1.45;font-weight:700}
 .slide{position:relative;height:100dvh;scroll-snap-align:start;scroll-snap-stop:always;overflow:hidden;background:var(--ink)}
 .slide .bg{position:absolute;inset:-30px;background-size:cover;background-position:center;filter:blur(24px) brightness(.65)}
 .slide img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;user-select:none;-webkit-user-drag:none}
-.slide .cap{position:absolute;left:16px;right:84px;bottom:calc(28px + env(safe-area-inset-bottom));text-align:left;color:#fff;text-shadow:0 2px 8px #0009}
+.slide::after{content:"";position:absolute;inset:auto 0 0 0;height:45%;background:linear-gradient(transparent,#000a);pointer-events:none}
+.slide .cap{z-index:1;position:absolute;left:16px;right:84px;bottom:calc(28px + env(safe-area-inset-bottom));text-align:left;color:#fff;text-shadow:0 2px 8px #0009}
 .cap b{display:block;font-weight:900;font-size:16px;margin-bottom:4px}
 .cap span{font-size:16px;font-weight:700;line-height:1.35}
-.side{position:absolute;right:12px;bottom:calc(90px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:18px;align-items:center;color:#fff;font-weight:900;font-size:13px}
+.side{z-index:1;position:absolute;right:12px;bottom:calc(90px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:18px;align-items:center;color:#fff;font-weight:900;font-size:13px}
 .side button{background:none;border:0;display:flex;flex-direction:column;align-items:center;gap:2px;color:#fff;text-shadow:0 2px 6px #0008}
 .side .ic{font-size:34px;line-height:1;transition:transform .2s}
 .side .liked .ic{transform:scale(1.2)}
@@ -105,6 +107,7 @@ p.lead{font-size:18px;max-width:30ch;line-height:1.45;font-weight:700}
 .gift .b{background:var(--paper);transform:rotateY(180deg);border-style:dashed;font-size:clamp(12px,3.4vw,15px);font-weight:800;line-height:1.25;gap:4px}
 .gift .b strong{font-family:var(--display);font-weight:400;font-size:clamp(15px,4.4vw,20px);color:var(--pink)}
 #giftNext{visibility:hidden}
+@media (max-width:519px){.gifts{grid-template-columns:1fr;max-width:330px}.gift{aspect-ratio:auto;height:min(118px,14dvh)}.gift .b{font-size:15px}.gift .b strong{font-size:21px}}
 
 /* letter */
 .env{position:relative;width:min(300px,82vw);aspect-ratio:3/2;background:var(--pink);border:3px solid var(--ink);border-radius:12px;box-shadow:0 6px 0 var(--ink);cursor:pointer}
@@ -121,19 +124,24 @@ p.lead{font-size:18px;max-width:30ch;line-height:1.45;font-weight:700}
 
 /* final */
 #final{overflow-y:auto;justify-content:flex-start;padding-top:40px}
+.rain{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:-1}
+.pol{position:absolute;bottom:-200px;width:96px;background:#fff;padding:6px 6px 22px;border:2px solid var(--ink);box-shadow:0 4px 0 var(--ink);animation:rise linear infinite;opacity:.9}
+.pol img{display:block;width:100%;aspect-ratio:1;object-fit:cover}
+@keyframes rise{to{transform:translateY(calc(-100dvh - 260px)) rotate(var(--r))}}
+#final>*:not(.rain){position:relative}
 #final h1{color:var(--butter);-webkit-text-stroke:3px var(--ink);paint-order:stroke fill;text-shadow:0 6px 0 var(--ink)}
 .vid{width:min(300px,76vw);border:6px solid #fff;outline:3px solid var(--ink);border-radius:14px;transform:rotate(3deg);background:var(--ink);box-shadow:0 8px 0 var(--ink);flex:none}
 .vid video{display:block;width:100%;border-radius:8px}
 .love{width:min(380px,100%);background:#fff;border:3px solid var(--ink);border-radius:20px;padding:16px;box-shadow:0 5px 0 var(--ink);flex:none}
 .love label{font-weight:900;display:block;margin-bottom:10px}
 .love input{width:100%;accent-color:var(--pink);height:28px}
-#loveVal{font-family:var(--display);font-size:34px;color:var(--pink);margin-top:6px;min-height:1.2em}
+#loveVal{font-family:var(--display);font-size:26px;color:var(--pink);margin-top:6px;min-height:1.2em}
 
 /* misc */
 #confetti{position:fixed;inset:0;pointer-events:none;z-index:20}
 #music{position:fixed;top:calc(12px + env(safe-area-inset-top));right:12px;z-index:30;width:46px;height:46px;border-radius:50%;border:3px solid var(--ink);background:#fff;font-size:20px;box-shadow:0 3px 0 var(--ink);display:none}
-#toast{position:fixed;left:50%;bottom:calc(30px + env(safe-area-inset-bottom));transform:translate(-50%,150%);background:var(--ink);color:#fff;font-weight:800;padding:12px 18px;border-radius:14px;z-index:40;transition:transform .3s;max-width:calc(100vw - 32px);text-align:center}
-#toast.show{transform:translate(-50%,0)}
+#toast{position:fixed;left:50%;bottom:calc(30px + env(safe-area-inset-bottom));transform:translate(-50%,150%);visibility:hidden;background:var(--ink);color:#fff;font-weight:800;padding:12px 18px;border-radius:14px;z-index:40;transition:transform .3s;max-width:calc(100vw - 32px);text-align:center}
+#toast.show{transform:translate(-50%,0);visibility:visible}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 </style>
 </head>
@@ -192,6 +200,7 @@ p.lead{font-size:18px;max-width:30ch;line-height:1.45;font-weight:700}
 </section>
 
 <section class="scene" id="final">
+  <div class="rain" id="rain" aria-hidden="true"></div>
   <h1>Happy 19th, Winnie!</h1>
   <div class="vid"><video id="vid" src="v.mp4" playsinline loop controls preload="metadata"></video></div>
   <div class="love">
@@ -401,9 +410,18 @@ function openLetter(){
   type();
 }
 $('#env').onclick=openLetter; $('#env').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openLetter();}};
-$('#letterNext').onclick=()=>{ go('final'); confetti(200); setTimeout(()=>confetti(120),700); };
+$('#letterNext').onclick=()=>{ go('final'); makeRain(); confetti(200); setTimeout(()=>confetti(120),700); };
 
 /* ---------- final ---------- */
+function makeRain(){
+  if(reduce||$('#rain').children.length) return;
+  const pick=[2,7,9,12,13,15,20,26,4,11];
+  pick.forEach((n,i)=>{ const d=document.createElement('div'); d.className='pol';
+    d.innerHTML=`<img src="p/${n}.jpg" alt="">`;
+    d.style.left=(i*10+Math.random()*6-3)+'%'; d.style.setProperty('--r',(Math.random()*40-20)+'deg');
+    d.style.animationDuration=(11+Math.random()*7)+'s'; d.style.animationDelay=(-Math.random()*16)+'s';
+    d.style.transform=`rotate(${Math.random()*30-15}deg)`; $('#rain').appendChild(d); });
+}
 let infinite=false;
 $('#loveRange').addEventListener('input',e=>{
   const v=+e.target.value;
