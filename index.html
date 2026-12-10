@@ -414,7 +414,6 @@ const PHOTOS=[
   [11,'Exclusive tickets: The Mandalorian & Grogu 🎟️'],
   [13,'Flexing our Mando & Grogu tickets, this is the way'],
   [14,'Café with Hogwarts vibes, so obviously a mirror selfie 🪄'],
-  [15,'Formal pose, laughing on the inside'],
   [18,'Mirror selfie on the bike. Safety first, style always'],
   [20,'Photobox: 4 frames, 4 personalities'],
   [19,'Us when we find a new filter'],
@@ -521,7 +520,7 @@ $('#letterNext').onclick=()=>{ go('final',()=>{ const v=$('#vid'); v.muted=true;
   h.innerHTML=h.textContent.split(' ').map(w=>`<span style="white-space:nowrap" aria-hidden="true">${[...w].map(ch=>`<span class="ch" style="animation-delay:${(k++)*.08}s">${ch}</span>`).join('')}</span>`).join(' '); }
 function makeRain(){
   if(reduce||$('#rain').children.length) return;
-  const pick=[2,7,9,12,13,15,20,26,4,11];
+  const pick=[2,7,9,12,13,6,20,26,4,11];
   pick.forEach((n,i)=>{ const d=document.createElement('div'); d.className='pol';
     d.innerHTML=`<img src="p/${n}.jpg" alt="">`;
     d.style.left=(i*10+Math.random()*6-3)+'%'; d.style.setProperty('--r',(Math.random()*40-20)+'deg');
