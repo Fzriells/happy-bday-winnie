@@ -100,6 +100,33 @@ p.lead{font-size:18px;max-width:30ch;line-height:1.45;font-weight:700}
 .cover h3{font-family:var(--display);font-weight:400;font-size:clamp(34px,10vw,46px);line-height:1;-webkit-text-stroke:2px var(--ink);paint-order:stroke fill}
 .cover .lbl{background:var(--paper);color:var(--ink);border:3px solid var(--ink);border-radius:10px;padding:6px 12px;font-family:var(--hand);font-size:24px;font-weight:700;transform:rotate(-3deg)}
 #pcount{font-weight:900}
+#tt{padding:0;gap:0;justify-content:flex-start}
+.feed{position:absolute;inset:0;overflow-y:auto;scroll-snap-type:y mandatory;overscroll-behavior:contain;scrollbar-width:none}
+.feed::-webkit-scrollbar{display:none}
+.slide{position:relative;height:100vh;height:100dvh;scroll-snap-align:start;scroll-snap-stop:always;overflow:hidden;background:var(--ink)}
+.slide .bg{position:absolute;inset:-30px;background-size:cover;background-position:center;filter:blur(24px) brightness(.65)}
+.slide img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;user-select:none;-webkit-user-drag:none}
+.slide.act img{animation:kb 9s ease-out forwards}
+@keyframes kb{to{transform:scale(1.07)}}
+.slide::after{content:"";position:absolute;inset:auto 0 0 0;height:45%;background:linear-gradient(transparent,#000a);pointer-events:none}
+.slide .cap{z-index:1;position:absolute;left:16px;right:84px;bottom:calc(28px + env(safe-area-inset-bottom));text-align:left;color:#fff;text-shadow:0 2px 8px #0009}
+.cap b{display:block;font-weight:900;font-size:16px;margin-bottom:4px}
+.cap span{font-size:16px;font-weight:700;line-height:1.35}
+.side{z-index:1;position:absolute;right:12px;bottom:calc(100px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:18px;align-items:center;color:#fff;font-weight:900;font-size:13px}
+.side button{background:none;border:0;display:flex;flex-direction:column;align-items:center;gap:2px;color:#fff;font:inherit;text-shadow:0 2px 6px #0008}
+.side .ic{font-size:34px;line-height:1;transition:transform .2s}
+.side .liked .ic{transform:scale(1.2)}
+.burst{position:absolute;z-index:2;color:#ff3b7f;font-size:110px;pointer-events:none;animation:burst .8s ease-out forwards;transform:translate(-50%,-50%)}
+@keyframes burst{0%{opacity:0;transform:translate(-50%,-50%) scale(.3) rotate(-15deg)}30%{opacity:1;transform:translate(-50%,-50%) scale(1.15)}100%{opacity:0;transform:translate(-50%,-90%) scale(1)}}
+.hint{position:absolute;top:calc(18px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:3;color:#fff;font-weight:900;background:#0006;border-radius:999px;padding:8px 16px;font-size:14px;pointer-events:none;transition:opacity .4s;white-space:nowrap}
+.slide.end::after{display:none}
+.slide.end{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:var(--lilac);padding:16px;text-align:center}
+.disc{position:absolute;right:14px;bottom:calc(30px + env(safe-area-inset-bottom));width:52px;height:52px;padding:0;border-radius:50%;z-index:1;background:radial-gradient(circle,var(--pink) 0 8px,#222 9px 100%);border:6px solid #444;animation:spin 3s linear infinite paused}
+.ytOn .disc{animation-play-state:running}
+@keyframes spin{to{transform:rotate(360deg)}}
+.cap .snd{display:block;overflow:hidden;white-space:nowrap;font-size:14px;margin-top:6px}
+.snd i{display:inline-block;font-style:normal;padding-left:100%;animation:mq 10s linear infinite}
+@keyframes mq{to{transform:translateX(-100%)}}
 #toGifts{display:none}
 
 /* gifts */
@@ -246,6 +273,11 @@ p.lead{font-size:18px;max-width:30ch;line-height:1.45;font-weight:700}
   </div>
   <p id="micMsg" class="lead" aria-live="polite"></p>
   <button class="btn pink" id="cakeDone">See our memories</button>
+</section>
+
+<section class="scene" id="tt">
+  <div class="hint" id="hint">Swipe up ↑ · double-tap for ❤️</div>
+  <div class="feed" id="feedList"></div>
 </section>
 
 <section class="scene" id="feed">
@@ -410,7 +442,7 @@ const fmt=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
 function ytUI(){ ['#ppBig','#ppMini'].forEach(b=>{ $(b).textContent=ytPlaying?'❚❚':'▶'; $(b).setAttribute('aria-label',ytPlaying?'Pause our song':'Play our song'); }); }
 window.onYouTubeIframeAPIReady=()=>{ yt=new YT.Player('ytp',{videoId:'3bVJFgvUZHg',host:'https://www.youtube-nocookie.com',
   playerVars:{playsinline:1,rel:0,controls:0,disablekb:1},
-  events:{onReady:()=>{ytReady=true;}, onStateChange:e=>{ ytPlaying=e.data===1; if(ytPlaying){ ytWant=true; $('#cover').classList.remove('tapme'); $('#music').style.display='block'; if(muted) $('#music').click(); } ytUI(); }}}); };
+  events:{onReady:()=>{ytReady=true;}, onStateChange:e=>{ if(e.data===0&&ytWant){ yt.seekTo(0); yt.playVideo(); return; } /* loop our song */ ytPlaying=e.data===1||e.data===3; document.body.classList.toggle('ytOn',ytPlaying); if(ytPlaying){ ytWant=true; $('#cover').classList.remove('tapme'); $('#music').style.display='block'; if(muted) $('#music').click(); } ytUI(); }}}); };
 { const t=document.createElement('script'); t.src='https://www.youtube.com/iframe_api'; document.head.appendChild(t); }
 function ytPlay(){ if(!ytReady) return false; yt.playVideo();
   // shortcut: some phones (mostly iOS) block play() from outside the iframe; then show the real player so a direct tap works
@@ -458,33 +490,62 @@ $('#blowMic').onclick=async()=>{
     listen();
   }catch(e){ try{ if(navigator.audioSession) navigator.audioSession.type='playback'; }catch(_){} $('#micMsg').textContent='The mic isn\'t working. Just tap instead 👆'; }
 };
-$('#cakeDone').onclick=()=>{ pop(); go('feed',()=>{ if(ytWant&&!muted) ytPlay(); }); };
+$('#cakeDone').onclick=()=>{ pop(); go('tt',()=>{ if(ytWant&&!muted) ytPlay(); }); };
 
 /* ---------- photo feed ---------- */
-const PHOTOS=[
-  [0,'Us as cats. Accurate, no complaints 🐱'],
+// silly ones go in the TikTok-style feed
+const CLIPS=[
   [1,'This filter is unfair: you stay cute, and I turn into a monster'],
-  [2,'Just realized how huge my glasses are'],
   [9,'Matching batik like we\'re going to a wedding'],
+  [2,'Just realized how huge my glasses are'],
   [7,'Biggest smile in the whole country'],
+  [0,'Us as cats. Accurate, no complaints 🐱'],
+  [19,'Us when we find a new filter'],
+  [20,'Photobox: 4 frames, 4 personalities'],
+  [22,'Tilted selfie, straight-up love'],
+  [25,'Me: peace ✌️ You: shy mode on 🤭'],
+  [26,'Abisin ramennya, noob 🍜'],
+];
+// the rest go in the scrapbook, oldest first (school → graduation → after → birthday)
+const PHOTOS=[
   [4,'You\'re the star, I\'m just an extra'],
   [8,'Graduation day, posing under a palm tree 🎓🌴'],
   [6,'Graduation night, matching fits 🎓'],
   [12,'The world is ugly, but you\'re beautiful to me'],
+  [14,'A café with Hogwarts vibes, so obviously we took a mirror selfie 🪄'],
   [11,'Exclusive tickets: The Mandalorian & Grogu 🎟️'],
   [13,'Flexing our Mando & Grogu tickets. This is the way.'],
-  [14,'A café with Hogwarts vibes, so obviously we took a mirror selfie 🪄'],
   [18,'Mirror selfie on the bike. Safety first, style always'],
-  [20,'Photobox: 4 frames, 4 personalities'],
-  [19,'Us when we find a new filter'],
   [21,'Vintage mirror, vintage couple'],
   [23,'You\'re busy taking pics while I\'m busy looking at you'],
-  [22,'Tilted selfie, straight-up love'],
-  [25,'Me: peace ✌️ You: shy mode on 🤭'],
-  [26,'Abisin ramennya, noob 🍜'],
   [28,'One of my favorite days'],
   [27,'Yay, Happy Birthday!! 🎁'],
 ];
+const feedList=$('#feedList');
+CLIPS.forEach(([n,cap],i)=>{ const sl=document.createElement('div'); sl.className='slide';
+  const likes=(Math.random()*9+1).toFixed(1);
+  sl.innerHTML=`<div class="bg" style="background-image:url(p/${n}.jpg)"></div><img src="p/${n}.jpg" alt="Our photo" ${i>1?'loading="lazy"':''}>
+    <div class="side"><button class="like" aria-label="Like this photo"><span class="ic">🤍</span><span>${likes}K</span></button>
+      <span><span class="ic" aria-hidden="true">💬</span><br>19</span></div>
+    <div class="cap"><b>@wizrl</b><span>${cap}</span><span class="snd"><i>♪ The 1975 · It's Not Living (If It's Not With You)</i></span></div>
+    <button class="disc" aria-label="Play or pause our song"></button>`;
+  const like=sl.querySelector('.like');
+  const setLike=on=>{like.classList.toggle('liked',on);like.querySelector('.ic').textContent=on?'❤️':'🤍';};
+  like.onclick=e=>{e.stopPropagation();setLike(!like.classList.contains('liked'));pop(1000);};
+  sl.querySelector('.disc').onclick=e=>{e.stopPropagation();ppToggle();};
+  let last=0;
+  sl.addEventListener('pointerup',e=>{ if(e.target.closest('button')) return; const now=Date.now();
+    if(now-last<320){ setLike(true); pop(1100); const h=document.createElement('div'); h.className='burst'; h.textContent='❤️';
+      const rc=sl.getBoundingClientRect(); h.style.left=e.clientX-rc.left+'px'; h.style.top=e.clientY-rc.top+'px'; sl.appendChild(h); setTimeout(()=>h.remove(),800); last=0; }
+    else last=now; });
+  feedList.appendChild(sl); });
+{ const end=document.createElement('div'); end.className='slide end';
+  end.innerHTML=`<h2>That's all for this feed</h2><p class="lead">The rest of our photos are in the scrapbook, in order.</p><button class="btn pink" id="toBook">Open the scrapbook 📖</button>`;
+  feedList.appendChild(end); }
+const io=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('act',e.isIntersecting)),{root:feedList,threshold:.6});
+feedList.querySelectorAll('.slide').forEach(sl=>io.observe(sl));
+feedList.addEventListener('scroll',()=>{$('#hint').style.opacity=feedList.scrollTop>40?0:1;},{passive:true});
+$('#toBook').onclick=()=>{pop();go('feed');};
 let pg=0; const cards=[];
 const TAPES=['#ffb3d9','#9ee6ff','#ffe98a','#b8f5d6','#d9c2ff'], STK=['💗','🌸','⭐','🎀','🐱','✨','🍓','🌷'];
 const cov=document.createElement('div'); cov.className='pg cover'; cov.style.zIndex=PHOTOS.length+1;
