@@ -483,7 +483,7 @@ function confetti(n=160){
   const cols=['#2f7de8','#ffe45c','#7fd4ff','#8ef0c4','#2b1b4a','#fff'];
   n=reduce?30:n;
   for(let i=0;i<n;i++) parts.push({x:innerWidth/2+(Math.random()-.5)*80,y:innerHeight*.55,vx:(Math.random()-.5)*14,vy:-Math.random()*16-6,
-    r:Math.random()*6+4,c:cols[i%cols.length],a:Math.random()*6,va:(Math.random()-.5)*.4,life:0,heart:Math.random()<.2});
+    r:Math.random()*6+4,c:cols[i%cols.length],a:Math.random()*6,va:(Math.random()-.5)*.4,life:0,heart:Math.random()<.2,lv:LOVES[i%LOVES.length]});
   if(!raf) tick();
 }
 function tick(){
@@ -494,7 +494,7 @@ function tick(){
       cx.fillStyle=p.c; cx.beginPath(); cx.arc(p.x,p.y,p.r,0,7); cx.fill(); cx.globalAlpha=1; continue; }
     p.vy+=.35; p.vx*=.99; p.x+=p.vx; p.y+=p.vy; p.a+=p.va; p.life++;
     cx.save(); cx.translate(p.x,p.y); cx.rotate(p.a); cx.fillStyle=p.c;
-    if(p.heart){cx.font=`${p.r*3}px serif`;cx.fillText('💙',-p.r,p.r);} else cx.fillRect(-p.r,-p.r/2,p.r*2,p.r);
+    if(p.heart){cx.font=`${p.r*3}px serif`;cx.fillText(p.lv,-p.r,p.r);} else cx.fillRect(-p.r,-p.r/2,p.r*2,p.r);
     cx.restore(); }
   raf=parts.length?requestAnimationFrame(tick):null;
 }
@@ -619,17 +619,18 @@ const PHOTOS=[
 ];
 // 3 comments per clip, same order as CLIPS, so every comment matches its photo
 const CMTS=[
-  [['@filter.victim','the filter chose violence 😭'],['@her.glow','somehow she still looks cute with that mouth'],['@noob.detector','🚨 two noobs detected 🚨']],
-  [['@batik.club','batik twins, the dress code is dress coding 🔥'],['@wizrl.fanclub','couple of the year, no debate 🏆'],['@zriell','who is this pretty girl and why is she with me 😳']],
-  [['@the.glasses','I\'m doing my best here 👓'],['@her.glow','okay but why is she glowing'],['@peace.sign','✌️ detected, cuteness confirmed']],
-  [['@smile.inspector','that smile could power a whole city ⚡'],['@her.glow','okay but her smile is the real highlight here'],['@zriell','happiest guy in the photo, for obvious reasons']],
-  [['@cat.from.photo','meow (translation: she\'s the cute one)'],['@cat.expert','the 4th cat is literally you two 🐱'],['@noob.detector','accurate. no notes.']],
-  [['@filter.addict','that filter is doing a lot of work 😂'],['@wizrl.fanclub','the duo nobody asked for but everybody needed'],['@zriell','she still looks cute. unfair.']],
-  [['@photobox.fan','4 frames, 0 bad angles 📸'],['@pose.director','frame 3 is the winner, no debate'],['@zriell','we should do this every month']],
-  [['@angle.police','who took this, and why is it sideways 😭'],['@her.glow','even a tilted camera can\'t hide the cuteness'],['@zriell','I\'d still pick you. In every universe.']],
-  [['@shy.mode','the hand on the cheek 🤭 so cute'],['@peace.sign','✌️ peace from him, shy from her'],['@wizrl.fanclub','main character energy, both of you']],
+  [['@filter.victim','the big mouth filter chose violence 😭'],['@batik.day','batik uniform + monster mouths, iconic combo'],['@zriell','even with that mouth you\'re still cuter than me']],
+  [['@batik.club','matching batik, wedding guest energy 🔥'],['@alumni.2026','that alumni lanyard means officially graduated 🎓'],['@smile.check','his giant grin vs her soft smile 😭']],
+  [['@the.glasses','those glasses are bigger than his whole face 👓'],['@peace.sign','the ✌️ right in front of the glasses 😭'],['@her.glow','she\'s so calm while he looks shocked']],
+  [['@smile.inspector','his smile is literally ear to ear ⚡'],['@sparkle.check','the little gems under her eyes ✨'],['@zriell','biggest smile in the country, and it\'s not even close']],
+  [['@cat.from.photo','meow (translation: she\'s the cute one)'],['@cat.expert','every row matches the cat perfectly 🐱'],['@meme.lord','the shocked cat in row 2 is literally him 😭']],
+  [['@filter.addict','that filter is doing a lot of work 😂'],['@car.selfie','car selfie + filter = classic combo'],['@peace.sign','✌️ in the back, cute in the front']],
+  [['@photobox.fan','4 frames, 0 bad angles 📸'],['@pose.director','the double peace sign frame wins, no debate'],['@zriell','we should do photobox every month']],
+  [['@angle.police','who took this, and why is it sideways 😭'],['@night.out','late night walk energy 🌙'],['@peace.sign','double ✌️, even sideways']],
+  [['@shy.mode','the hand on the cheek 🤭 so cute'],['@peace.sign','✌️ from him, shy mode from her'],['@cafe.hopper','cute café, cuter couple ☕']],
   [['@ramen.police','did you finish the ramen tho 🍜'],['@noodle.critic','that bowl is bigger than her face'],['@zriell','finish your ramen, noob. I\'m watching 👀']],
 ];
+const LOVES=['💙','🩵','🫶','🥰','😍','💫'], LIKES=['12.4K','8,921','3.1K','27.8K','1,204','9.7K','45.2K','6,330','15K','88.9K'];
 const mine=CLIPS.map(()=>[]); let shFor=-1;
 const cmtsFor=i=>[['📌 @zriell · pinned','happy 19th, lovv 💙'],...CMTS[i],...mine[i].map(t=>['@winnie',t,1])];
 function openSheet(i){ shFor=i; $('#cmts').innerHTML=''; cmtsFor(i).forEach(([h,t,me])=>{ const li=document.createElement('li'); if(me) li.className='me';
@@ -641,20 +642,20 @@ $('#cmtForm').onsubmit=e=>{ e.preventDefault(); const t=$('#cmtIn').value.trim()
   feedList.children[shFor].querySelector('.cn').textContent=3+1+mine[shFor].length; openSheet(shFor); pop(900); const ul=$('#cmts'); ul.scrollTop=ul.scrollHeight; };
 const feedList=$('#feedList');
 CLIPS.forEach(([n,cap],i)=>{ const sl=document.createElement('div'); sl.className='slide';
-  const likes=(Math.random()*9+1).toFixed(1);
+  const likes=LIKES[i], love=LOVES[i%LOVES.length];
   sl.innerHTML=`<div class="bg" style="background-image:url(p/${n}.jpg)"></div><img src="p/${n}.jpg" alt="Our photo" ${i>1?'loading="lazy"':''}>
-    <div class="side"><button class="like" aria-label="Like this photo"><span class="ic">🤍</span><span>${likes}K</span></button>
+    <div class="side"><button class="like" aria-label="Like this photo"><span class="ic">🤍</span><span>${likes}</span></button>
       <button class="cmt" aria-label="Open comments"><span class="ic" aria-hidden="true">💬</span><span class="cn">4</span></button></div>
     <div class="cap"><b>@wizrl</b><span>${cap}</span><span class="snd"><i>♪ The 1975 · It's Not Living (If It's Not With You)</i></span></div>
     <button class="disc" aria-label="Play or pause our song"></button>`;
   const like=sl.querySelector('.like');
-  const setLike=on=>{like.classList.toggle('liked',on);like.querySelector('.ic').textContent=on?'💙':'🤍';};
+  const setLike=on=>{like.classList.toggle('liked',on);like.querySelector('.ic').textContent=on?love:'🤍';};
   like.onclick=e=>{e.stopPropagation();setLike(!like.classList.contains('liked'));pop(1000);};
   sl.querySelector('.disc').onclick=e=>{e.stopPropagation();ppToggle();};
   sl.querySelector('.cmt').onclick=e=>{e.stopPropagation();pop(600);openSheet(i);};
   let last=0;
   sl.addEventListener('pointerup',e=>{ if(e.target.closest('button')) return; const now=Date.now();
-    if(now-last<320){ setLike(true); pop(1100); const h=document.createElement('div'); h.className='burst'; h.textContent='💙';
+    if(now-last<320){ setLike(true); pop(1100); const h=document.createElement('div'); h.className='burst'; h.textContent=LOVES[Math.random()*LOVES.length|0];
       const rc=sl.getBoundingClientRect(); h.style.left=e.clientX-rc.left+'px'; h.style.top=e.clientY-rc.top+'px'; sl.appendChild(h); setTimeout(()=>h.remove(),800); last=0; }
     else last=now; });
   feedList.appendChild(sl); });
