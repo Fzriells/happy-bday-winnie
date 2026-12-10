@@ -244,7 +244,7 @@ p.lead{font-size:18px;max-width:30ch;line-height:1.45;font-weight:700}
 
 <section class="scene" id="final">
   <div class="rain" id="rain" aria-hidden="true"></div>
-  <h1>Happy Birthday To My Favorite Person!!</h1>
+  <h1>Happy Birthday to My Favorite Person!!</h1>
   <div class="vid"><video id="vid" src="v.mp4" playsinline loop controls preload="metadata"></video></div>
   <div class="love song">
     <p class="songq">“It's not living if it's not with you”</p>
@@ -371,7 +371,7 @@ let started=false;
 function start(){ if(started) return; started=true; audio(); pop(); $('#nope').style.display='none'; go('load'); runLoad(); }
 
 /* ---------- loading ---------- */
-const LMSG=['Collecting your most embarrassing pics…','Finding candles shaped 1 and 9…','Counting how many times you said "whatever"…','Wait, getting emotional real quick…','Ready!'];
+const LMSG=['Collecting your most embarrassing pics…','Finding candles shaped like a 1 and a 9…','Counting how many times you said "whatever"…','Wait, getting emotional real quick…','Ready!'];
 function runLoad(){
   let i=0; const bar=$('.bar i'), pb=$('.bar');
   const step=()=>{ $('#loadMsg').textContent=LMSG[i]; const pct=Math.round((i+1)/LMSG.length*100); bar.style.width=pct+'%'; pb.setAttribute('aria-valuenow',pct);
