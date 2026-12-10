@@ -142,7 +142,29 @@ p.lead{font-size:18px;max-width:30ch;line-height:1.45;font-weight:700}
 .vid{width:min(300px,76vw);border:6px solid #fff;outline:3px solid var(--ink);border-radius:14px;transform:rotate(3deg);background:var(--ink);box-shadow:0 8px 0 var(--ink);flex:none}
 .vid video{display:block;width:100%;border-radius:8px}
 .song{text-align:center}.songq{font:700 26px/1.15 var(--hand);margin:0 0 12px}.song small{display:block;margin-top:8px;font-weight:700;opacity:.7}
-.yt{position:relative;aspect-ratio:16/9;border:3px solid var(--ink);border-radius:12px;overflow:hidden;background:var(--ink)}.yt iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.song .mini{display:flex;align-items:center;gap:12px;text-align:left}
+.mini img{width:56px;height:56px;border-radius:10px;border:3px solid var(--ink);object-fit:cover;flex:none}
+.mini div{flex:1;min-width:0}.mini b,.mini span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mini span{font-size:14px;opacity:.7;font-weight:700}
+
+/* player (Spotify-style) */
+#player{gap:14px}
+#wz{font-size:clamp(64px,22vw,120px);color:var(--pink);-webkit-text-stroke:3px var(--ink);paint-order:stroke fill;animation:wzIn 1s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes wzIn{from{opacity:0;transform:scale(.4) rotate(-8deg)}to{opacity:1;transform:none}}
+#player .from{font-weight:800;opacity:.75;margin-top:-10px;animation:pop .5s ease .6s both}
+.spot{width:min(320px,100%);background:#fff;border:3px solid var(--ink);border-radius:22px;padding:14px;box-shadow:0 6px 0 var(--ink);text-align:left;animation:up .6s cubic-bezier(.2,1.4,.4,1) 1.1s both}
+@keyframes up{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+.cover{position:relative;width:100%;aspect-ratio:1;max-height:34dvh;border-radius:14px;overflow:hidden;border:3px solid var(--ink);background:var(--ink)}
+.cover img{width:100%;height:100%;object-fit:cover;display:block}
+.cover .ytp{position:absolute;inset:0;opacity:0;pointer-events:none}.cover .ytp iframe{width:100%;height:100%;border:0}
+.cover.tapme .ytp{opacity:1;pointer-events:auto}
+.spot h3{font:900 18px/1.2 var(--body);margin-top:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.spot .art{font-weight:700;opacity:.7}
+.prog{height:6px;border-radius:9px;background:#e6dcf7;margin-top:12px;overflow:hidden}.prog i{display:block;height:100%;width:0;background:var(--pink)}
+.times{display:flex;justify-content:space-between;font-size:12px;font-weight:800;opacity:.6;margin-top:4px}
+.pp{display:block;margin:6px auto 0;width:64px;height:64px;border-radius:50%;border:3px solid var(--ink);background:var(--pink);color:#fff;font-size:26px;box-shadow:0 4px 0 var(--ink)}
+.pp.sm{width:48px;height:48px;font-size:19px;margin:0;flex:none}
+.pp:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+#toCake{animation:pop .5s ease 1.6s both}
 .love{width:min(380px,100%);background:#fff;border:3px solid var(--ink);border-radius:20px;padding:16px;box-shadow:0 5px 0 var(--ink);flex:none}
 .love label{font-weight:900;display:block;margin-bottom:10px}
 .love textarea{width:100%;font:inherit;font-weight:700;border:3px solid var(--ink);border-radius:12px;padding:10px;resize:none;margin-bottom:12px;background:var(--paper)}
@@ -193,6 +215,20 @@ p.lead{font-size:18px;max-width:30ch;line-height:1.45;font-weight:700}
   <h2>Hold on…</h2>
   <div class="bar" role="progressbar" aria-label="Loading surprise" aria-valuemin="0" aria-valuemax="100"><i></i></div>
   <p id="loadMsg" aria-live="polite"></p>
+</section>
+
+<section class="scene" id="player">
+  <h1 id="wz">Wizrl</h1>
+  <p class="from">Made for Winnie 💗</p>
+  <div class="spot">
+    <div class="cover" id="cover"><img src="p/12.jpg" alt="Us, the cover of our song"><div class="ytp"><div id="ytp"></div></div></div>
+    <h3>It's Not Living (If It's Not With You)</h3>
+    <div class="art">The 1975</div>
+    <div class="prog"><i id="progBar"></i></div>
+    <div class="times"><span id="tNow">0:00</span><span id="tDur">4:08</span></div>
+    <button class="pp" id="ppBig" aria-label="Play our song">▶</button>
+  </div>
+  <button class="btn sky" id="toCake">Next 🎂</button>
 </section>
 
 <section class="scene" id="cake">
@@ -247,8 +283,7 @@ p.lead{font-size:18px;max-width:30ch;line-height:1.45;font-weight:700}
   <h1>Happy Birthday to My Favorite Person!!</h1>
   <div class="love song">
     <p class="songq">“It's not living if it's not with you”</p>
-    <div class="yt"><iframe id="yt" title="The 1975 - It's Not Living (If It's Not With You)" data-src="https://www.youtube-nocookie.com/embed/FzfKn-hlZwo?playsinline=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>
-    <small>Our song 🎶 by The 1975</small>
+    <div class="mini"><img src="p/12.jpg" alt=""><div><b>It's Not Living (If It's Not With You)</b><span>The 1975 · Wizrl</span></div><button class="pp sm" id="ppMini" aria-label="Play our song">▶</button></div>
   </div>
   <div class="vid"><video id="vid" src="v.mp4" playsinline loop controls preload="metadata"></video></div>
   <div class="love">
@@ -315,8 +350,7 @@ function playSong(){
   }
   $('#music').style.display='block';
 }
-addEventListener('blur',()=>{ setTimeout(()=>{ if(document.activeElement===$('#yt') && !muted) $('#music').click(); },0); });
-$('#music').onclick=()=>{ muted=!muted; if(ac) muted?ac.suspend():ac.resume(); $('#music').textContent=muted?'🔇':'🔊'; $('#music').setAttribute('aria-label',muted?'Play music':'Mute music'); };
+$('#music').onclick=()=>{ muted=!muted; if(ac) muted?ac.suspend():ac.resume(); if(muted){ ytWant=ytPlaying; ytPause(); } else if(ytWant) ytPlay(); $('#music').textContent=muted?'🔇':'🔊'; $('#music').setAttribute('aria-label',muted?'Play music':'Mute music'); };
 function pop(f=880){ if(muted) return; const a=audio(), o=a.createOscillator(), g=a.createGain(); o.type='sine';
   o.frequency.setValueAtTime(f,a.currentTime); o.frequency.exponentialRampToValueAtTime(f*2,a.currentTime+.08);
   g.gain.setValueAtTime(.15,a.currentTime); g.gain.exponentialRampToValueAtTime(.001,a.currentTime+.15); o.connect(g).connect(a.destination); o.start(); o.stop(a.currentTime+.16); }
@@ -370,12 +404,30 @@ $('#yes').onclick=start;
 let started=false;
 function start(){ if(started) return; started=true; audio(); pop(); $('#nope').style.display='none'; go('load'); runLoad(); }
 
+/* ---------- our song: one YouTube player, Spotify-style controls ---------- */
+let yt=null, ytReady=false, ytPlaying=false, ytWant=false;
+const fmt=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
+function ytUI(){ ['#ppBig','#ppMini'].forEach(b=>{ $(b).textContent=ytPlaying?'❚❚':'▶'; $(b).setAttribute('aria-label',ytPlaying?'Pause our song':'Play our song'); }); }
+window.onYouTubeIframeAPIReady=()=>{ yt=new YT.Player('ytp',{videoId:'3bVJFgvUZHg',host:'https://www.youtube-nocookie.com',
+  playerVars:{playsinline:1,rel:0,controls:0,disablekb:1},
+  events:{onReady:()=>{ytReady=true;}, onStateChange:e=>{ ytPlaying=e.data===1; if(ytPlaying){ ytWant=true; $('#cover').classList.remove('tapme'); $('#music').style.display='block'; if(muted) $('#music').click(); } ytUI(); }}}); };
+{ const t=document.createElement('script'); t.src='https://www.youtube.com/iframe_api'; document.head.appendChild(t); }
+function ytPlay(){ if(!ytReady) return false; yt.playVideo();
+  // shortcut: some phones (mostly iOS) block play() from outside the iframe; then show the real player so a direct tap works
+  setTimeout(()=>{ if(!ytPlaying && $('#player').classList.contains('on')){ $('#cover').classList.add('tapme'); toast('Tap the video once to start the song 🎶'); } },1500); return true; }
+function ytPause(){ if(ytReady&&ytPlaying) yt.pauseVideo(); }
+const ppToggle=()=>{ pop(); if(ytPlaying){ ytWant=false; ytPause(); } else if(!ytPlay()) toast('The song is still loading. Try again in a sec 🎶'); };
+$('#ppBig').onclick=ppToggle; $('#ppMini').onclick=ppToggle;
+setInterval(()=>{ if(!ytReady||!yt.getDuration) return; const d=yt.getDuration()||0, n=yt.getCurrentTime()||0; if(!d) return;
+  $('#progBar').style.width=(n/d*100)+'%'; $('#tNow').textContent=fmt(n); $('#tDur').textContent=fmt(d); },500);
+$('#toCake').onclick=()=>{ pop(); ytPause(); go('cake'); };
+
 /* ---------- loading ---------- */
 const LMSG=['Collecting your most embarrassing pics…','Finding candles shaped like a 1 and a 9…','Counting how many times you said "whatever"…','Wait, getting emotional real quick…','Ready!'];
 function runLoad(){
   let i=0; const bar=$('.bar i'), pb=$('.bar');
   const step=()=>{ $('#loadMsg').textContent=LMSG[i]; const pct=Math.round((i+1)/LMSG.length*100); bar.style.width=pct+'%'; pb.setAttribute('aria-valuenow',pct);
-    if(++i<LMSG.length) setTimeout(step, i===3?1300:900); else setTimeout(()=>go('cake'),700); };
+    if(++i<LMSG.length) setTimeout(step, i===3?1300:900); else setTimeout(()=>go('player'),700); };
   step();
 }
 
@@ -406,7 +458,7 @@ $('#blowMic').onclick=async()=>{
     listen();
   }catch(e){ try{ if(navigator.audioSession) navigator.audioSession.type='playback'; }catch(_){} $('#micMsg').textContent='The mic isn\'t working. Just tap instead 👆'; }
 };
-$('#cakeDone').onclick=()=>{ pop(); go('feed'); };
+$('#cakeDone').onclick=()=>{ pop(); go('feed',()=>{ if(ytWant&&!muted) ytPlay(); }); };
 
 /* ---------- photo feed ---------- */
 const PHOTOS=[
@@ -522,7 +574,7 @@ function openLetter(){
   type();
 }
 $('#env').onclick=openLetter; $('#env').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openLetter();}};
-$('#letterNext').onclick=()=>{ const yt=$('#yt'); if(!yt.src) yt.src=yt.dataset.src; go('final',()=>{ const v=$('#vid'); v.muted=true; v.play().catch(()=>{}); if(!reduce) setInterval(()=>{ if($('#final').classList.contains('on')) fireworks(2); },3400); }); makeRain(); confetti(200); setTimeout(()=>confetti(120),700); };
+$('#letterNext').onclick=()=>{ go('final',()=>{ const v=$('#vid'); v.muted=true; v.play().catch(()=>{}); if(!reduce) setInterval(()=>{ if($('#final').classList.contains('on')) fireworks(2); },3400); }); makeRain(); confetti(200); setTimeout(()=>confetti(120),700); };
 
 /* ---------- final ---------- */
 { const h=$('#final h1'); let k=0; h.setAttribute('aria-label',h.textContent);
@@ -542,7 +594,7 @@ $('#loveRange').addEventListener('input',e=>{
   if(v>=100){ if(!infinite){ infinite=true; $('#loveVal').textContent='100%? Nah, that\'s not enough. ∞%'; confetti(80); pop(1300);} }
   else { infinite=false; $('#loveVal').textContent=v+'%'+(v>70?' 🔥':v>40?' 💕':''); }
 });
-$('#replaySong').onclick=()=>{ if(muted) $('#music').click(); playSong(); confetti(80); };
+$('#replaySong').onclick=()=>{ if(muted) $('#music').click(); ytPause(); ytWant=false; playSong(); confetti(80); };
 $('#restart').onclick=()=>location.reload();
 $('#sendWish').onclick=()=>{ const t=$('#wish').value.trim(); if(!t){ toast('Type something first 😝'); $('#wish').focus(); return; }
   pop(); location.href='https://wa.me/?text='+encodeURIComponent('💌 '+t); };
