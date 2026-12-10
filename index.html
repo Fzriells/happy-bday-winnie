@@ -277,6 +277,7 @@ p.lead{font-size:18px;max-width:30ch;line-height:1.45;font-weight:700}
 </style>
 </head>
 <body>
+<input type="checkbox" switch id="hap" tabindex="-1" aria-hidden="true" style="position:fixed;left:-99px;top:0;opacity:0;pointer-events:none"><label for="hap" id="hapL" aria-hidden="true" style="position:fixed;left:-99px;top:0;opacity:0;pointer-events:none"></label>
 
 <section class="scene on" id="gate">
   <span class="float" aria-hidden="true" style="top:9%;left:8%">🎈</span><span class="float" aria-hidden="true" style="top:14%;right:10%;animation-delay:-1s">🎀</span>
@@ -435,7 +436,12 @@ p.lead{font-size:18px;max-width:30ch;line-height:1.45;font-weight:700}
 
 <script>
 const $ = s => document.querySelector(s);
-const buzz = p => { try{ navigator.vibrate && navigator.vibrate(p); }catch(e){} };
+const buzz = p => { try{
+  if(navigator.vibrate){ navigator.vibrate(Array.isArray(p)?p.map((v,i)=>i%2?v:Math.max(v,50)):Math.max(p,50)); return; } // <50ms is too faint on most Androids
+  // iOS has no Vibration API; Safari 18+ ticks the Taptic Engine when a switch checkbox toggles via its label
+  const l=$('#hapL'); if(!l) return; const n=Array.isArray(p)?Math.ceil(p.length/2):1;
+  for(let i=0;i<n;i++) setTimeout(()=>{ const f=document.activeElement; l.click(); f&&f.focus&&f.focus({preventScroll:true}); }, i*110); // keep focus where it was
+}catch(e){} };
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 function swap(id){document.querySelectorAll('.scene').forEach(s=>s.classList.toggle('on',s.id===id));}
 let busy=false;
