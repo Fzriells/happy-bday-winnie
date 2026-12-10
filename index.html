@@ -143,6 +143,39 @@ p.lead{font-size:18px;max-width:30ch;line-height:1.45;font-weight:700}
 .gift .b{background:var(--paper);transform:rotateY(180deg);border-style:dashed;font-size:clamp(12px,3.4vw,15px);font-weight:800;line-height:1.25;gap:4px}
 .gift .b strong{font-family:var(--display);font-weight:400;font-size:clamp(15px,4.4vw,20px);color:var(--pink)}
 #giftNext{visibility:hidden}
+[hidden]{display:none!important}
+/* comments sheet */
+.side .cmt{cursor:pointer}
+.sheet{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;justify-content:flex-end}
+.sheet .bgd{position:absolute;inset:0;background:#0007;border:0}
+.sh{position:relative;background:#fff;border-radius:20px 20px 0 0;max-height:62dvh;display:flex;flex-direction:column;padding:14px 16px calc(12px + env(safe-area-inset-bottom));text-align:left;animation:shUp .3s ease-out}
+@keyframes shUp{from{transform:translateY(100%)}}
+.sh header{display:flex;justify-content:center;font-weight:900;margin-bottom:10px;position:relative}
+.sh header button{position:absolute;right:0;top:-4px;border:0;background:none;font-size:22px;font-weight:900;color:var(--ink);padding:0 6px}
+.sh ul{list-style:none;overflow-y:auto;flex:1;display:flex;flex-direction:column;gap:14px;padding-bottom:10px}
+.sh li b{display:block;font-size:13px;opacity:.6}.sh li{font-weight:700;line-height:1.35}
+.sh li.me b{color:var(--pink);opacity:1}
+.sh form{display:flex;gap:8px;border-top:2px solid #eee;padding-top:10px}
+.sh input{flex:1;min-width:0;font:inherit;font-weight:700;border:2px solid var(--ink);border-radius:999px;padding:8px 14px;font-size:16px}
+.sh form button{border:0;background:var(--pink);color:#fff;font-weight:900;border-radius:999px;padding:8px 14px}
+/* quiz */
+.quiz{width:min(380px,100%);display:flex;flex-direction:column;gap:10px}
+.quiz h3{font:900 21px/1.25 var(--body);margin-bottom:4px}
+.quiz .btn{width:100%;padding:12px 18px;font-size:17px}
+.quiz .btn.ok{background:var(--mint)}
+.shake{animation:shake .4s}
+@keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+.cert{width:min(360px,100%);background:var(--paper);border:3px solid var(--ink);outline:3px dashed var(--butter);outline-offset:-12px;border-radius:16px;padding:26px 20px;box-shadow:0 6px 0 var(--ink);animation:pop .5s ease both}
+.cert .medal{font-size:56px;line-height:1}
+.cert h3{font-family:var(--display);font-weight:400;font-size:clamp(24px,7vw,30px);color:var(--pink);margin:6px 0}
+.cert p{font-weight:700;line-height:1.4}.cert .sig{font:700 26px var(--hand);margin-top:10px}
+/* open-when cards reuse .gift */
+.gift .f small{font:900 13px/1.2 var(--body);margin-top:6px;padding:0 4px}
+#owNext{visibility:hidden}
+/* easter egg */
+#wz{cursor:pointer;user-select:none;-webkit-user-select:none}
+.cat{position:fixed;top:-70px;font-size:38px;z-index:45;pointer-events:none;animation:catFall linear forwards}
+@keyframes catFall{to{transform:translateY(calc(100dvh + 140px)) rotate(400deg)}}
 @media (max-width:519px){.gifts{grid-template-columns:1fr 1fr;max-width:340px}.gift{aspect-ratio:auto;height:min(190px,25dvh)}.gift .b{font-size:13px;padding:8px}.gift .b strong{font-size:17px}}
 
 /* letter */
@@ -278,6 +311,14 @@ p.lead{font-size:18px;max-width:30ch;line-height:1.45;font-weight:700}
 <section class="scene" id="tt">
   <div class="hint" id="hint">Swipe up ↑ · double-tap for ❤️</div>
   <div class="feed" id="feedList"></div>
+  <div class="sheet" id="sheet" hidden>
+    <button class="bgd" id="shBg" aria-label="Close comments"></button>
+    <div class="sh" role="dialog" aria-label="Comments">
+      <header>Comments<button id="shX" aria-label="Close comments">✕</button></header>
+      <ul id="cmts"></ul>
+      <form id="cmtForm"><input id="cmtIn" maxlength="120" placeholder="Add a comment…" aria-label="Add a comment" autocomplete="off"><button>Post</button></form>
+    </div>
+  </div>
 </section>
 
 <section class="scene" id="feed">
@@ -286,6 +327,14 @@ p.lead{font-size:18px;max-width:30ch;line-height:1.45;font-weight:700}
   <div class="stack" id="stack"></div>
   <button class="btn pink" id="nextPhoto">Turn the page 📖</button>
   <button class="btn pink" id="toGifts">Next 👉</button>
+</section>
+
+<section class="scene" id="quiz">
+  <h2>Pop quiz!</h2>
+  <p class="lead" id="qNum" aria-live="polite"></p>
+  <div class="quiz" id="qBox"><h3 id="qText"></h3><div class="quiz" id="qOpts"></div></div>
+  <div class="cert" id="cert" hidden><div class="medal" aria-hidden="true">🏅</div><h3>Certified Best Girlfriend</h3><p>Awarded to <b>Winnie</b> for knowing Zriell way too well.</p><p id="certScore"></p><div class="sig">— Zriell</div></div>
+  <button class="btn pink" id="quizNext" hidden>Next 👉</button>
 </section>
 
 <section class="scene" id="gifts">
@@ -301,6 +350,13 @@ p.lead{font-size:18px;max-width:30ch;line-height:1.45;font-weight:700}
   <div class="scratch"><img src="p/7.jpg" alt="Us, smiling big"><p>The gift: me. Yours, forever 😎</p><canvas id="scr" aria-hidden="true"></canvas></div>
   <button class="btn ghost" id="scratchSkip">Just open it</button>
   <button class="btn pink" id="scratchNext">There's a letter 💌</button>
+</section>
+
+<section class="scene" id="ow">
+  <h2>Open when…</h2>
+  <p class="lead">Save these for later. Or open them all now, noob 😝</p>
+  <div class="gifts" id="owGrid"></div>
+  <button class="btn pink" id="owNext">Okay, now the letter 💌</button>
 </section>
 
 <section class="scene" id="letter">
@@ -452,6 +508,13 @@ const ppToggle=()=>{ pop(); if(ytPlaying){ ytWant=false; ytPause(); } else if(!y
 $('#ppBig').onclick=ppToggle; $('#ppMini').onclick=ppToggle;
 setInterval(()=>{ if(!ytReady||!yt.getDuration) return; const d=yt.getDuration()||0, n=yt.getCurrentTime()||0; if(!d) return;
   $('#progBar').style.width=(n/d*100)+'%'; $('#tNow').textContent=fmt(n); $('#tDur').textContent=fmt(d); },500);
+let eggTaps=0, eggT, eggDone=false;
+$('#wz').onclick=()=>{ pop(500+eggTaps*120); clearTimeout(eggT); eggT=setTimeout(()=>eggTaps=0,1500);
+  if(++eggTaps<5) return; eggTaps=0; eggDone=true; toast('Secret unlocked 🐱 You\'re my favorite noob. Forever.'); buzz([30,40,30,40,80]);
+  if(reduce) return;
+  for(let i=0;i<30;i++){ const c=document.createElement('span'); c.className='cat'; c.textContent=['🐱','😺','😸','😻','🐈'][i%5];
+    c.style.left=Math.random()*94+'vw'; c.style.animationDuration=2.4+Math.random()*2.4+'s'; c.style.animationDelay=Math.random()*1.2+'s';
+    document.body.appendChild(c); setTimeout(()=>c.remove(),6200); } };
 $('#toCake').onclick=()=>{ pop(); ytPause(); go('cake'); };
 
 /* ---------- loading ---------- */
@@ -459,7 +522,7 @@ const LMSG=['Collecting your most embarrassing pics…','Finding candles shaped 
 function runLoad(){
   let i=0; const bar=$('.bar i'), pb=$('.bar');
   const step=()=>{ $('#loadMsg').textContent=LMSG[i]; const pct=Math.round((i+1)/LMSG.length*100); bar.style.width=pct+'%'; pb.setAttribute('aria-valuenow',pct);
-    if(++i<LMSG.length) setTimeout(step, i===3?1300:900); else setTimeout(()=>go('player'),700); };
+    if(++i<LMSG.length) setTimeout(step, i===3?1300:900); else setTimeout(()=>go('player',()=>setTimeout(()=>{ if(!eggDone&&$('#player').classList.contains('on')) toast('psst… tap “Wizrl” 5 times 🤫'); },9000)),700); };
   step();
 }
 
@@ -521,18 +584,32 @@ const PHOTOS=[
   [28,'One of my favorite days'],
   [27,'Yay, Happy Birthday!! 🎁'],
 ];
+const POOL=[['@wizrl.fanclub','couple of the year, no debate 🏆'],['@cat.from.photo','meow (translation: she\'s the cute one)'],
+  ['@ramen.police','did you finish the ramen tho 🍜'],['@her.glow','okay but why is she glowing'],['@noob.detector','🚨 noob detected 🚨'],
+  ['@the.glasses','I\'m doing my best here 👓'],['@mirror.count','that\'s mirror selfie #247 btw'],['@zriell','I\'d still pick you. In every universe.'],
+  ['@zriell','who is this pretty girl and why is she with me 😳']];
+const mine=CLIPS.map(()=>[]); let shFor=-1;
+const cmtsFor=i=>[['📌 @zriell · pinned','happy 19th, lovv 💗'],...[0,1,2].map(k=>POOL[(i*2+k)%POOL.length]),...mine[i].map(t=>['@winnie',t,1])];
+function openSheet(i){ shFor=i; $('#cmts').innerHTML=''; cmtsFor(i).forEach(([h,t,me])=>{ const li=document.createElement('li'); if(me) li.className='me';
+  li.innerHTML='<b></b><span></span>'; li.firstChild.textContent=h; li.lastChild.textContent=t; $('#cmts').appendChild(li); });
+  $('#sheet').hidden=false; }
+const closeSheet=()=>{ $('#sheet').hidden=true; };
+$('#shBg').onclick=closeSheet; $('#shX').onclick=closeSheet;
+$('#cmtForm').onsubmit=e=>{ e.preventDefault(); const t=$('#cmtIn').value.trim(); if(!t) return; mine[shFor].push(t); $('#cmtIn').value='';
+  feedList.children[shFor].querySelector('.cn').textContent=3+1+mine[shFor].length; openSheet(shFor); pop(900); const ul=$('#cmts'); ul.scrollTop=ul.scrollHeight; };
 const feedList=$('#feedList');
 CLIPS.forEach(([n,cap],i)=>{ const sl=document.createElement('div'); sl.className='slide';
   const likes=(Math.random()*9+1).toFixed(1);
   sl.innerHTML=`<div class="bg" style="background-image:url(p/${n}.jpg)"></div><img src="p/${n}.jpg" alt="Our photo" ${i>1?'loading="lazy"':''}>
     <div class="side"><button class="like" aria-label="Like this photo"><span class="ic">🤍</span><span>${likes}K</span></button>
-      <span><span class="ic" aria-hidden="true">💬</span><br>19</span></div>
+      <button class="cmt" aria-label="Open comments"><span class="ic" aria-hidden="true">💬</span><span class="cn">4</span></button></div>
     <div class="cap"><b>@wizrl</b><span>${cap}</span><span class="snd"><i>♪ The 1975 · It's Not Living (If It's Not With You)</i></span></div>
     <button class="disc" aria-label="Play or pause our song"></button>`;
   const like=sl.querySelector('.like');
   const setLike=on=>{like.classList.toggle('liked',on);like.querySelector('.ic').textContent=on?'❤️':'🤍';};
   like.onclick=e=>{e.stopPropagation();setLike(!like.classList.contains('liked'));pop(1000);};
   sl.querySelector('.disc').onclick=e=>{e.stopPropagation();ppToggle();};
+  sl.querySelector('.cmt').onclick=e=>{e.stopPropagation();pop(600);openSheet(i);};
   let last=0;
   sl.addEventListener('pointerup',e=>{ if(e.target.closest('button')) return; const now=Date.now();
     if(now-last<320){ setLike(true); pop(1100); const h=document.createElement('div'); h.className='burst'; h.textContent='❤️';
@@ -570,7 +647,27 @@ let sx=null;
 $('#stack').addEventListener('pointerdown',e=>sx=e.clientX);
 $('#stack').addEventListener('pointerup',e=>{ if(sx!==null&&Math.abs(e.clientX-sx)>50){ e.preventDefault(); nextPhoto(); sx='swiped'; } else sx=null; });
 $('#stack').addEventListener('click',e=>{ if(sx==='swiped'){ e.stopPropagation(); sx=null; } },true);
-$('#toGifts').onclick=()=>{pop();go('gifts');};
+$('#toGifts').onclick=()=>{pop();go('quiz',showQ);};
+
+/* ---------- quiz ---------- */
+const QUIZ=[['Which movie did we flex tickets for?',['Barbie','The Mandalorian & Grogu','Frozen 3','Shrek 5'],1],
+  ['Finish it: “Abisin ___-nya, noob”',['ramen','nasi','boba','PR'],0],
+  ['In one of our photos, we turned into…',['frogs','dogs','cats','ducks'],2],
+  ['What do I call you?',['bro','ma\'am','noob','sir'],2],
+  ['Who\'s the cuter one?',['Zriell','Winnie'],1]];
+const NOPE=['Nope, noob 😤 Try again','Wrong! Do you even know me? 🤨','Hmm… nope 🙈'];
+let qi=0, miss=0;
+function showQ(){ const [q,opts,ok]=QUIZ[qi]; $('#qNum').textContent=`Question ${qi+1} / ${QUIZ.length}`; $('#qText').textContent=q; $('#qOpts').innerHTML='';
+  opts.forEach((o,k)=>{ const b=document.createElement('button'); b.className='btn ghost'; b.textContent=o;
+    b.onclick=()=>{ if(k===ok){ b.classList.add('ok'); pop(1000); buzz(20); $('#qOpts').querySelectorAll('button').forEach(x=>x.disabled=true);
+        setTimeout(()=>{ if(++qi<QUIZ.length) showQ(); else finishQuiz(); },650); }
+      else { miss++; buzz([40,30,40]); b.classList.remove('shake'); void b.offsetWidth; b.classList.add('shake');
+        toast(qi===QUIZ.length-1?'Wrong. It\'s you. It\'s always you 🙄':NOPE[miss%NOPE.length]); } };
+    $('#qOpts').appendChild(b); }); }
+function finishQuiz(){ $('#qBox').hidden=true; $('#qNum').textContent='Results are in…';
+  $('#certScore').textContent=miss?`Mistakes: ${miss}. Still a noob, still my favorite 💗`:'Mistakes: 0. Not a noob today 😳';
+  $('#cert').hidden=false; $('#quizNext').hidden=false; confetti(120); fireworks(2); pop(1200); }
+$('#quizNext').onclick=()=>{pop();go('gifts');};
 
 /* ---------- gifts ---------- */
 const GIFTS=[['🤗','Hug voucher','Use it anytime. It never expires.','valid forever'],
@@ -607,7 +704,20 @@ function initScratch(){
 function reveal(){ if(scrDone) return; scrDone=true; const c=$('#scr'); c.style.opacity=0; c.style.pointerEvents='none';
   confetti(); fireworks(3); pop(1200); buzz([50,30,50]); $('#scratchSkip').style.display='none'; $('#scratchNext').style.visibility='visible'; }
 $('#scratchSkip').onclick=reveal;
-$('#scratchNext').onclick=()=>{pop();go('letter');};
+$('#scratchNext').onclick=()=>{pop();go('ow');};
+
+/* ---------- open when ---------- */
+const OW=[['😢','you\'re sad','Hey lovv. This won\'t last forever, and I\'m not going anywhere. Call me 🫶'],
+  ['🥺','you miss me','Same. Probably more. Text me right now, I\'m one call away 📞'],
+  ['🥱','you\'re bored','Ask me out for ramen. Problem solved 🍜'],
+  ['😤','you\'re mad at me','I\'m sorry (even if I don\'t know what I did yet 😭). Hug first, talk after?']];
+let owOpen=0;
+OW.forEach(([e,t,d])=>{ const g=document.createElement('button'); g.className='gift'; g.setAttribute('aria-label','Open when '+t);
+  g.innerHTML=`<div class="in"><div class="f" aria-hidden="true">✉️<small>Open when ${t}</small></div><div class="b"><strong>${e}</strong>${d}</div></div>`;
+  g.onclick=()=>{ if(g.classList.contains('open')) return; g.classList.add('open'); buzz(30); g.setAttribute('aria-label',`Open when ${t}: ${d}`); pop(700+owOpen*200); confetti(30);
+    if(++owOpen===OW.length) $('#owNext').style.visibility='visible'; };
+  $('#owGrid').appendChild(g); });
+$('#owNext').onclick=()=>{pop();go('letter');};
 
 /* ---------- letter ---------- */
 const LETTER=[
