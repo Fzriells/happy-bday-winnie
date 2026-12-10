@@ -141,6 +141,8 @@ p.lead{font-size:18px;max-width:30ch;line-height:1.45;font-weight:700}
 #final h1{font-size:clamp(34px,10.5vw,72px);color:var(--butter);-webkit-text-stroke:3px var(--ink);paint-order:stroke fill;text-shadow:0 6px 0 var(--ink)}
 .vid{width:min(300px,76vw);border:6px solid #fff;outline:3px solid var(--ink);border-radius:14px;transform:rotate(3deg);background:var(--ink);box-shadow:0 8px 0 var(--ink);flex:none}
 .vid video{display:block;width:100%;border-radius:8px}
+.song{text-align:center}.songq{font:700 26px/1.15 var(--hand);margin:0 0 12px}.song small{display:block;margin-top:8px;font-weight:700;opacity:.7}
+.yt{position:relative;aspect-ratio:16/9;border:3px solid var(--ink);border-radius:12px;overflow:hidden;background:var(--ink)}.yt iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .love{width:min(380px,100%);background:#fff;border:3px solid var(--ink);border-radius:20px;padding:16px;box-shadow:0 5px 0 var(--ink);flex:none}
 .love label{font-weight:900;display:block;margin-bottom:10px}
 .love textarea{width:100%;font:inherit;font-weight:700;border:3px solid var(--ink);border-radius:12px;padding:10px;resize:none;margin-bottom:12px;background:var(--paper)}
@@ -194,7 +196,7 @@ p.lead{font-size:18px;max-width:30ch;line-height:1.45;font-weight:700}
 </section>
 
 <section class="scene" id="cake">
-  <h2 id="cakeTitle">Make a wish,<br>then blow the candles</h2>
+  <h2 id="cakeTitle">Make a wish,<br>then blow out the candles</h2>
   <div class="cake" id="cakeArt" aria-hidden="true">
     <div class="glow"></div><div class="plate"></div><div class="tier t1"></div><div class="tier t2"></div>
     <div class="candles">
@@ -220,14 +222,14 @@ p.lead{font-size:18px;max-width:30ch;line-height:1.45;font-weight:700}
 
 <section class="scene" id="gifts">
   <h2>For you</h2>
-  <p class="lead">There are four. Open them all</p>
+  <p class="lead">There are four cards. Open them all!</p>
   <div class="gifts" id="giftGrid"></div>
   <button class="btn pink" id="giftNext">Wait, there's more 👀</button>
 </section>
 
 <section class="scene" id="scratch">
   <h2>The main gift</h2>
-  <p class="lead">Scratch it with your finger ✨</p>
+  <p class="lead">Scratch the card with your finger ✨</p>
   <div class="scratch"><img src="p/7.jpg" alt="Us, smiling big"><p>The gift: me. Yours, forever 😎</p><canvas id="scr" aria-hidden="true"></canvas></div>
   <button class="btn ghost" id="scratchSkip">Just open it</button>
   <button class="btn pink" id="scratchNext">There's a letter 💌</button>
@@ -244,6 +246,11 @@ p.lead{font-size:18px;max-width:30ch;line-height:1.45;font-weight:700}
   <div class="rain" id="rain" aria-hidden="true"></div>
   <h1>Happy Birthday To My Favorite Person!!</h1>
   <div class="vid"><video id="vid" src="v.mp4" playsinline loop controls preload="metadata"></video></div>
+  <div class="love song">
+    <p class="songq">“It's not living if it's not with you”</p>
+    <div class="yt"><iframe id="yt" title="The 1975 - It's Not Living (If It's Not With You)" data-src="https://www.youtube-nocookie.com/embed/FzfKn-hlZwo?playsinline=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>
+    <small>Our song 🎶 by The 1975</small>
+  </div>
   <div class="love">
     <label for="loveRange">How much do I love you?</label>
     <input type="range" id="loveRange" min="0" max="100" value="0">
@@ -308,6 +315,7 @@ function playSong(){
   }
   $('#music').style.display='block';
 }
+addEventListener('blur',()=>{ setTimeout(()=>{ if(document.activeElement===$('#yt') && !muted) $('#music').click(); },0); });
 $('#music').onclick=()=>{ muted=!muted; if(ac) muted?ac.suspend():ac.resume(); $('#music').textContent=muted?'🔇':'🔊'; $('#music').setAttribute('aria-label',muted?'Play music':'Mute music'); };
 function pop(f=880){ if(muted) return; const a=audio(), o=a.createOscillator(), g=a.createGain(); o.type='sine';
   o.frequency.setValueAtTime(f,a.currentTime); o.frequency.exponentialRampToValueAtTime(f*2,a.currentTime+.08);
@@ -346,7 +354,7 @@ function fireworks(n=4){
 }
 
 /* ---------- gate ---------- */
-const nopeLines=['Noobs can\'t catch me 😜','Keep chasing 🤭','Still a noob huh?','Just press the pink one!'];
+const nopeLines=['Noobs can\'t catch me 😜','Keep chasing 🤭','Still a noob, huh?','Just press the pink one!'];
 let nopeI=0, fledAt=0;
 function flee(e){
   const b=$('#nope'); e && e.preventDefault();
@@ -357,7 +365,7 @@ function flee(e){
   b.textContent=nopeLines[nopeI++%nopeLines.length];
 }
 $('#nope').addEventListener('pointerenter',flee); $('#nope').addEventListener('touchstart',flee,{passive:false});
-$('#nope').addEventListener('click',()=>{toast('Same thing, Winnie IS a noob 😜'); setTimeout(start,900);});
+$('#nope').addEventListener('click',()=>{toast('Same thing. Winnie IS a noob 😜'); setTimeout(start,900);});
 $('#yes').onclick=start;
 let started=false;
 function start(){ if(started) return; started=true; audio(); pop(); $('#nope').style.display='none'; go('load'); runLoad(); }
@@ -390,20 +398,20 @@ $('#blowMic').onclick=async()=>{
     micStream=await navigator.mediaDevices.getUserMedia({audio:true});
     const a=audio(), an=a.createAnalyser(); an.fftSize=1024; a.createMediaStreamSource(micStream).connect(an);
     const buf=new Uint8Array(an.fftSize); let hits=0;
-    $('#micMsg').textContent='Go, blow into the mic now! 💨';
+    $('#micMsg').textContent='Now blow into the mic! 💨';
     const listen=()=>{ if(blown) return; an.getByteTimeDomainData(buf);
       let s=0; for(const v of buf){const x=(v-128)/128; s+=x*x;} const rms=Math.sqrt(s/buf.length);
       hits = rms>.12 ? hits+1 : Math.max(0,hits-1);
       if(hits>8) blow(); else requestAnimationFrame(listen); };
     listen();
-  }catch(e){ try{ if(navigator.audioSession) navigator.audioSession.type='playback'; }catch(_){} $('#micMsg').textContent='Mic not working. Just tap instead 👆'; }
+  }catch(e){ try{ if(navigator.audioSession) navigator.audioSession.type='playback'; }catch(_){} $('#micMsg').textContent='The mic isn\'t working. Just tap instead 👆'; }
 };
 $('#cakeDone').onclick=()=>{ pop(); go('feed'); };
 
 /* ---------- photo feed ---------- */
 const PHOTOS=[
   [0,'Us as cats. Accurate, no complaints 🐱'],
-  [1,'This filter is unfair. You stay cute, I turn into a monster'],
+  [1,'This filter is unfair: you stay cute, and I turn into a monster'],
   [2,'Just realized how huge my glasses are'],
   [9,'Matching batik like we\'re going to a wedding'],
   [7,'Biggest smile in the whole country'],
@@ -412,16 +420,16 @@ const PHOTOS=[
   [6,'Graduation night, matching fits 🎓'],
   [12,'The world is ugly, but you\'re beautiful to me'],
   [11,'Exclusive tickets: The Mandalorian & Grogu 🎟️'],
-  [13,'Flexing our Mando & Grogu tickets, this is the way'],
-  [14,'Café with Hogwarts vibes, so obviously a mirror selfie 🪄'],
+  [13,'Flexing our Mando & Grogu tickets. This is the way.'],
+  [14,'A café with Hogwarts vibes, so obviously we took a mirror selfie 🪄'],
   [18,'Mirror selfie on the bike. Safety first, style always'],
   [20,'Photobox: 4 frames, 4 personalities'],
   [19,'Us when we find a new filter'],
   [21,'Vintage mirror, vintage couple'],
-  [23,'You\'re busy taking pics, I\'m busy looking at you'],
+  [23,'You\'re busy taking pics while I\'m busy looking at you'],
   [22,'Tilted selfie, straight-up love'],
   [25,'Me: peace ✌️ You: shy mode on 🤭'],
-  [26,'Abisin ramen nya noob 🍜'],
+  [26,'Abisin ramennya, noob 🍜'],
   [28,'One of my favorite days'],
   [27,'Yay, Happy Birthday!! 🎁'],
 ];
@@ -440,7 +448,7 @@ const pcount=()=>$('#pcount').textContent=pg?`Page ${pg} / ${PHOTOS.length}`:'Op
 function nextPhoto(dir){
   if(pg>=cards.length) return;
   const c=cards[pg++]; c.classList.add('gone'); pop(900); buzz(15);
-  if(pg===cards.length){ $('#stack').classList.add('done'); $('#nextPhoto').style.display='none'; $('#toGifts').style.display='inline-block'; confetti(60); $('#pcount').textContent='That\'s it for now, we\'ll make the rest together 🥹'; }
+  if(pg===cards.length){ $('#stack').classList.add('done'); $('#nextPhoto').style.display='none'; $('#toGifts').style.display='inline-block'; confetti(60); $('#pcount').textContent='That\'s it for now. We\'ll make the rest together 🥹'; }
   else pcount();
 }
 pcount();
@@ -452,10 +460,10 @@ $('#stack').addEventListener('click',e=>{ if(sx==='swiped'){ e.stopPropagation()
 $('#toGifts').onclick=()=>{pop();go('gifts');};
 
 /* ---------- gifts ---------- */
-const GIFTS=[['🤗','Hug voucher','Use it anytime. It never expires','valid forever'],
-             ['🌷','Us, always','May we stay this good together, or even better','amen 🤲'],
-             ['🫶','Grow together','May we fight less, and make up fast when we do','amen 🤲'],
-             ['✨','Dreams come true','May all our dreams happen, together','amen 🤲']];
+const GIFTS=[['🤗','Hug voucher','Use it anytime. It never expires.','valid forever'],
+             ['🌷','Us, always','May we always stay this good together, or get even better.','amen 🤲'],
+             ['🫶','Grow together','May we fight less and make up fast when we do.','amen 🤲'],
+             ['✨','Dreams come true','May all our dreams come true, together.','amen 🤲']];
 let opened=0;
 GIFTS.forEach(([e,t,d,f])=>{
   const g=document.createElement('button'); g.className='gift'; g.setAttribute('aria-label','Open card');
@@ -491,10 +499,11 @@ $('#scratchNext').onclick=()=>{pop();go('letter');};
 /* ---------- letter ---------- */
 const LETTER=[
   'My loouvvly girl,',
-  'Happy 19th birthday, lovv! Thank you for being born, and for somehow agreeing to meet me and stick with me all this time.',
-  'Thanks for being patient with me, even when I\'m late, random, and make you shake your head. Every photo back there has a story, and they\'re all fun because you\'re in them.',
-  'I hope 19 is full of laughing, easy classes, good health, and all the things you want slowly coming true. I\'ll be right next to you to celebrate every one of them.',
-  'I hope we stay this good, and get even better from here, my noob.',
+  'Happy 19th birthday, lovv! Thank you for being born and for somehow agreeing to meet me and stick with me all this time.',
+  'Thanks for being patient with me, even when I\'m late, when I\'m random, and when I make you shake your head. Every photo back there has a story, and they\'re all fun because you\'re in them.',
+  'I hope 19 is full of laughter, easy classes, good health, and all the things you want slowly coming true. I\'ll be right next to you to celebrate every one of them.',
+  'I hope we stay this good and get even better from here, my noob.',
+  'Like our song says: it\'s not living if it\'s not with you.',
   'Love you today, tomorrow, and every day after.',
   '— yours, always 💗'
 ];
@@ -513,7 +522,7 @@ function openLetter(){
   type();
 }
 $('#env').onclick=openLetter; $('#env').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openLetter();}};
-$('#letterNext').onclick=()=>{ go('final',()=>{ const v=$('#vid'); v.muted=true; v.play().catch(()=>{}); if(!reduce) setInterval(()=>{ if($('#final').classList.contains('on')) fireworks(2); },3400); }); makeRain(); confetti(200); setTimeout(()=>confetti(120),700); };
+$('#letterNext').onclick=()=>{ const yt=$('#yt'); if(!yt.src) yt.src=yt.dataset.src; go('final',()=>{ const v=$('#vid'); v.muted=true; v.play().catch(()=>{}); if(!reduce) setInterval(()=>{ if($('#final').classList.contains('on')) fireworks(2); },3400); }); makeRain(); confetti(200); setTimeout(()=>confetti(120),700); };
 
 /* ---------- final ---------- */
 { const h=$('#final h1'); let k=0; h.setAttribute('aria-label',h.textContent);
@@ -530,7 +539,7 @@ function makeRain(){
 let infinite=false;
 $('#loveRange').addEventListener('input',e=>{
   const v=+e.target.value;
-  if(v>=100){ if(!infinite){ infinite=true; $('#loveVal').textContent='100%… nah, not enough. ∞%'; confetti(80); pop(1300);} }
+  if(v>=100){ if(!infinite){ infinite=true; $('#loveVal').textContent='100%? Nah, that\'s not enough. ∞%'; confetti(80); pop(1300);} }
   else { infinite=false; $('#loveVal').textContent=v+'%'+(v>70?' 🔥':v>40?' 💕':''); }
 });
 $('#replaySong').onclick=()=>{ if(muted) $('#music').click(); playSong(); confetti(80); };
