@@ -429,7 +429,7 @@ const PHOTOS=[
 let pg=0; const cards=[];
 const TAPES=['#ffb3d9','#9ee6ff','#ffe98a','#b8f5d6','#d9c2ff'], STK=['💗','🌸','⭐','🎀','🐱','✨','🍓','🌷'];
 const cov=document.createElement('div'); cov.className='pg cover'; cov.style.zIndex=PHOTOS.length+1;
-cov.innerHTML='<h3>Our<br>Scrapbook</h3><span class="lbl">Winnie & me 💗</span><p>tap or swipe to open</p>';
+cov.innerHTML='<h3>Wizrl</h3><p>tap or swipe to open</p>';
 cov.onclick=nextPhoto; $('#stack').appendChild(cov); cards.push(cov);
 PHOTOS.forEach(([n,cap],i)=>{
   const c=document.createElement('div'); c.className='pg'; c.style.zIndex=PHOTOS.length-i;
