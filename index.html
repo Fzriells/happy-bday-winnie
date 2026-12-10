@@ -826,15 +826,15 @@ async function bShoot(){ if(bBusy) return; bBusy=true; $('#bshot').hidden=true; 
     const cy=TOP+k*(CH+G); x.fillStyle='#2b1b4a'; x.fillRect(37,cy-3,CW+6,CH+6); drawCover(x,v,40,cy,CW,CH);
     await wait(60); f.classList.remove('on'); await wait(500); }
   await document.fonts.ready; const fy=TOP+4*(CH+G);
-  x.fillStyle='#2b1b4a'; x.textAlign='center'; x.font='52px "Bagel Fat One", sans-serif'; x.fillText('Winnie turns 19 🎂',W/2,fy+62);
-  x.font='800 28px Nunito, sans-serif'; x.fillText('Wizrl · 10 · 12 · 2026',W/2,fy+108);
+  x.fillStyle='#2b1b4a'; x.textAlign='center'; x.font='52px "Bagel Fat One", sans-serif'; x.fillText('Windies turns 19 🎂',W/2,fy+62);
+  x.font='700 22px Nunito, sans-serif'; x.globalAlpha=.7; x.fillText('© 2026 Zriell. All rights reserved.',W/2,fy+104); x.globalAlpha=1;
   x.font='34px sans-serif'; [[44,fy+60],[W-44,fy+60],[44,fy+120],[W-44,fy+120]].forEach(([a,b],i)=>x.fillText(['💙','🌸','✨','🎀'][i],a,b));
   bCanvas=c; $('#bout').src=c.toDataURL('image/jpeg',.92); $('#bwrap').hidden=true; $('#bout').hidden=false;
   $('#bcount').textContent='Cute!! Save it before you close this 💙'; $('#bsave').hidden=false; $('#bagain').hidden=false; $('#bclose').disabled=false; bBusy=false; confetti(80); }
 $('#bshot').onclick=bShoot;
 $('#bagain').onclick=()=>{ pop(); bReset(); bShoot(); };
 $('#bsave').onclick=()=>{ pop(); if(!bCanvas) return; bCanvas.toBlob(async b=>{ const name='winnie-19-photobooth.jpg', file=new File([b],name,{type:'image/jpeg'});
-  if(navigator.canShare&&navigator.canShare({files:[file]})){ try{ await navigator.share({files:[file],title:'Winnie turns 19 🎂'}); return; }catch(e){ if(e.name==='AbortError') return; } }
+  if(navigator.canShare&&navigator.canShare({files:[file]})){ try{ await navigator.share({files:[file],title:'Windies turns 19 🎂'}); return; }catch(e){ if(e.name==='AbortError') return; } }
   const a=document.createElement('a'); a.href=URL.createObjectURL(b); a.download=name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),4000); toast('Saved 💾'); },'image/jpeg',.92); };
 
 function makeRain(){
