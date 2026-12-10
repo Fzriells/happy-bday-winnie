@@ -617,12 +617,21 @@ const PHOTOS=[
   [28,'One of my favorite days'],
   [27,'Yay, Happy Birthday!! 🎁'],
 ];
-const POOL=[['@wizrl.fanclub','couple of the year, no debate 🏆'],['@cat.from.photo','meow (translation: she\'s the cute one)'],
-  ['@ramen.police','did you finish the ramen tho 🍜'],['@her.glow','okay but why is she glowing'],['@noob.detector','🚨 noob detected 🚨'],
-  ['@the.glasses','I\'m doing my best here 👓'],['@mirror.count','that\'s mirror selfie #247 btw'],['@zriell','I\'d still pick you. In every universe.'],
-  ['@zriell','who is this pretty girl and why is she with me 😳']];
+// 3 comments per clip, same order as CLIPS, so every comment matches its photo
+const CMTS=[
+  [['@filter.victim','the filter chose violence 😭'],['@her.glow','somehow she still looks cute with that mouth'],['@noob.detector','🚨 two noobs detected 🚨']],
+  [['@batik.club','batik twins, the dress code is dress coding 🔥'],['@wizrl.fanclub','couple of the year, no debate 🏆'],['@zriell','who is this pretty girl and why is she with me 😳']],
+  [['@the.glasses','I\'m doing my best here 👓'],['@her.glow','okay but why is she glowing'],['@peace.sign','✌️ detected, cuteness confirmed']],
+  [['@smile.inspector','that smile could power a whole city ⚡'],['@her.glow','okay but her smile is the real highlight here'],['@zriell','happiest guy in the photo, for obvious reasons']],
+  [['@cat.from.photo','meow (translation: she\'s the cute one)'],['@cat.expert','the 4th cat is literally you two 🐱'],['@noob.detector','accurate. no notes.']],
+  [['@filter.addict','that filter is doing a lot of work 😂'],['@wizrl.fanclub','the duo nobody asked for but everybody needed'],['@zriell','she still looks cute. unfair.']],
+  [['@photobox.fan','4 frames, 0 bad angles 📸'],['@pose.director','frame 3 is the winner, no debate'],['@zriell','we should do this every month']],
+  [['@angle.police','who took this, and why is it sideways 😭'],['@her.glow','even a tilted camera can\'t hide the cuteness'],['@zriell','I\'d still pick you. In every universe.']],
+  [['@shy.mode','the hand on the cheek 🤭 so cute'],['@peace.sign','✌️ peace from him, shy from her'],['@wizrl.fanclub','main character energy, both of you']],
+  [['@ramen.police','did you finish the ramen tho 🍜'],['@noodle.critic','that bowl is bigger than her face'],['@zriell','finish your ramen, noob. I\'m watching 👀']],
+];
 const mine=CLIPS.map(()=>[]); let shFor=-1;
-const cmtsFor=i=>[['📌 @zriell · pinned','happy 19th, lovv 💙'],...[0,1,2].map(k=>POOL[(i*2+k)%POOL.length]),...mine[i].map(t=>['@winnie',t,1])];
+const cmtsFor=i=>[['📌 @zriell · pinned','happy 19th, lovv 💙'],...CMTS[i],...mine[i].map(t=>['@winnie',t,1])];
 function openSheet(i){ shFor=i; $('#cmts').innerHTML=''; cmtsFor(i).forEach(([h,t,me])=>{ const li=document.createElement('li'); if(me) li.className='me';
   li.innerHTML='<b></b><span></span>'; li.firstChild.textContent=h; li.lastChild.textContent=t; $('#cmts').appendChild(li); });
   $('#sheet').hidden=false; }
